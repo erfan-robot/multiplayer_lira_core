@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9ad-2528-78d3-bfe2-d75d6192c976",
+  "ticketId": "01a2a9a1-da8a-76a9-ae7f-f50b28df128b",
+  "body": "Partial verification: the current Vite 8.0.16 production build passed under Deno 2.9.10. Isolated browser test could not launch because the Chromium wrapper lacks its executable; a Playwright Chromium download returned HTTP 403. No interactive keyboard, collision or browser-report criteria were marked complete. Retry in a browser-enabled environment (e.g. the local Windows browser).",
+  "author": "Dot",
+  "createdAt": "2026-12-24T20:10:26.472Z"
+}

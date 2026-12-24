@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9ad-2771-77fc-8273-7e2f36d0b8c5",
+  "ticketId": "01a2a9a1-dbc9-75ea-b53f-86ef782a49bc",
+  "body": "Start fresh generation verification: upstream Lira cloned and checked out at the pinned b8df6297eb115b1b4c793c6dcc58b2c96d9f6c59 revision; no upstream changes will be published. Compare outputs and run the test suites.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T20:10:27.057Z"
+}
