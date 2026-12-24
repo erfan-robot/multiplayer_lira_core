@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9aa-dbc8-72e8-a74b-940201ff787c",
+  "ticketId": "01a2a9a1-da8a-76a9-ae7f-f50b28df128b",
+  "body": "Start of work: exercise the existing Babylon/Havok lab in an isolated browser, verify the controls and physics report, and record only the observed results. No gameplay changes planned unless a specific blocker is reproduced.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T20:07:56.616Z"
+}

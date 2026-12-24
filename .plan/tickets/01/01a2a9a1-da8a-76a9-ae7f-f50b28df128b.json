@@ -5,7 +5,7 @@
   "title": "Verify the interactive Babylon/Havok lab",
   "kind": "task",
   "description": "Open the browser lab from a clean setup. Exercise controls, collision wall, local/WLAN/unstable profiles, pause/reset, and save the native browser report. This is not a real two-peer transport test.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -32,5 +32,10 @@
     "REQUIREMENTS.md"
   ],
   "createdAt": "2026-12-24T19:58:06.474Z",
-  "updatedAt": "2026-12-24T19:58:06.474Z"
+  "updatedAt": "2026-12-24T20:07:56.507Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T20:07:56.479Z",
+    "expiresAt": "2026-12-24T22:07:56.479Z"
+  }
 }
