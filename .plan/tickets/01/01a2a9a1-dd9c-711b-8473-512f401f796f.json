@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-dd9c-711b-8473-512f401f796f",
+  "number": 9,
+  "title": "Specify binary input and snapshot packet schema",
+  "kind": "task",
+  "description": "Design sequence IDs, ticks, payload fields, version/epoch, numeric bounds, endianness and error handling. Include golden test packets for TypeScript and Godot; scope delta compression separately.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-dd2d-774f-96f2-b02ee5044029",
+  "why": "MIMICO-066/069 need one explicit wire contract before adding real transport adapters.",
+  "acceptance": [
+    {
+      "text": "Versioned schema and numeric domain documented",
+      "met": false
+    },
+    {
+      "text": "Golden vectors and malformed input cases specified",
+      "met": false
+    },
+    {
+      "text": "Native codec boundary defined for both engines",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "REQUIREMENTS.md"
+  ],
+  "createdAt": "2026-12-24T19:58:07.260Z",
+  "updatedAt": "2026-12-24T19:58:07.260Z"
+}

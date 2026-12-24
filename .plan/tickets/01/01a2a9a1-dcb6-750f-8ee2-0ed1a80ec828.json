@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-dcb6-750f-8ee2-0ed1a80ec828",
+  "number": 7,
+  "title": "Evaluate upstream LIRA-185 and writer SDK compatibility",
+  "kind": "task",
+  "description": "LIRA-185 is a design task, not an implemented contract. Once released, check qualified imports and stable logical IDs using a minimal three-module fixture and validate the writer SDK/IR version. Continue using portable.config.json until evidence supports migration.",
+  "status": "in_planning",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-dc32-7de2-bf65-fc5b3a3f9858",
+  "why": "Avoid coupling Mimico to uncommitted upstream syntax or private compiler internals.",
+  "acceptance": [
+    {
+      "text": "Upstream revision and documented supported features recorded",
+      "met": false
+    },
+    {
+      "text": "Minimal fixture verifies logical and relative imports or captures explicit blockers",
+      "met": false
+    },
+    {
+      "text": "Migration plan reviewed before changing generated packages",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "https://github.com/mmilad/Lira/issues/75",
+    "REQUIREMENTS.md"
+  ],
+  "createdAt": "2026-12-24T19:58:07.029Z",
+  "updatedAt": "2026-12-24T19:58:07.029Z"
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-d881-76d2-a045-5a106643595a",
+  "number": 2,
+  "title": "Import and verify the PoC07 baseline",
+  "kind": "task",
+  "description": "Record the completed initial GitHub import and verified tests as a historical baseline.",
+  "status": "done",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-d819-7bfd-8082-edfea6f64df6",
+  "why": "Preserve the exact starting revision and avoid repeating or overstating past checks.",
+  "acceptance": [
+    {
+      "text": "Commit and actual compiler/runtime/engine test evidence recorded",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "https://github.com/erfan-robot/multiplayer_lira_core/commit/44e50145f9f73a61ba0c5cc38188f03e214f46ff",
+    "LOCAL-VERIFICATION.md"
+  ],
+  "createdAt": "2026-12-24T19:58:05.953Z",
+  "updatedAt": "2026-12-24T19:58:06.303Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Imported 439 files to main at 44e50145f9f73a61ba0c5cc38188f03e214f46ff; retained generated core preview and Godot deployment. Interactive browser and fresh Lira regeneration remain separate.",
+    "verifiedBy": "21 compiler/layout + 25 runtime Deno tests; 585 Godot cases; Godot adapter and input ports; Kristallrennen integration; 9 native Havok checks; Vite production build. See LOCAL-VERIFICATION.md."
+  },
+  "completedAt": "2026-12-24T19:58:06.303Z"
+}

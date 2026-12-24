@@ -2,6 +2,23 @@
 
 One Lira multiplayer core, generated TypeScript and GDScript. Each engine has its own physics. This iteration adds a playable Babylon.js/Havok lab alongside the unchanged working Kristallrennen project.
 
+## Shared project plan (Plantool)
+
+The shared plan is versioned in [`.plan/`](.plan/) and complements [REQUIREMENTS.md](REQUIREMENTS.md) and [LOCAL-VERIFICATION.md](LOCAL-VERIFICATION.md). It records goals, tickets, decisions, dependencies, acceptance criteria and actual test evidence. Use Deno 2; no separate Node.js installation or global npm CLI is needed.
+
+From the repository root, install the pinned planning tool once and open the plan:
+
+```powershell
+deno task plan:setup
+deno task plan tree
+deno task plan next
+deno task plan serve
+```
+
+Open http://127.0.0.1:4000/ for the local web UI. The web server is optional; the CLI works independently. The one-time setup requires registry access and installs only into ignored `node_modules/`. The command runs Plantool through Deno's npm compatibility and only permits network access to the local UI port. The optional semantic search/indexing is not part of this setup.
+
+For shared work, sync the repository first and inspect a ticket with `deno task plan context MIM-3`. Use the ticket acceptance criteria, claim a ready task with your agent name, and record actual tests and commit evidence before marking it done. Commit `.plan/` alongside relevant code or in an explicit plan-only commit so the next checkout has the same state. Do not edit the database records manually or store secrets/private notes in this public repository.
+
 ## 1. Run the new Babylon lab with Deno (Windows)
 
 Clone or extract into a new directory. Open PowerShell in the repository root (where `deno.json` is). This repository includes a **verified preview** of the exact generated core from the successful PoC06 report. No Lira install is needed to try that preview. The generated source preview and the Godot deployment are intentionally tracked; local build caches and verification reports are ignored.

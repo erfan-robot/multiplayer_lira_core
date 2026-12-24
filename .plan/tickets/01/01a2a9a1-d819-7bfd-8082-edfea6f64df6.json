@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-d819-7bfd-8082-edfea6f64df6",
+  "number": 1,
+  "title": "Reproducible PoC07 verification",
+  "kind": "feature",
+  "description": "Establish a repeatable, documented verification baseline for the existing portable core and both engine demos.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Erfan and coding agents need the same starting point before changing behavior.",
+  "acceptance": [
+    {
+      "text": "Verified repository import and test results recorded",
+      "met": false
+    },
+    {
+      "text": "Fresh Deno-only browser setup and production build reproducible",
+      "met": false
+    },
+    {
+      "text": "Interactive browser and pinned Lira regeneration checked separately",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T19:58:05.849Z",
+  "updatedAt": "2026-12-24T19:58:05.849Z"
+}

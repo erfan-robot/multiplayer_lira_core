@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-dd2d-774f-96f2-b02ee5044029",
+  "number": 8,
+  "title": "Real cross-engine transport and authoritative recovery",
+  "kind": "feature",
+  "description": "Move beyond the seeded in-process transport lab toward a verified packet protocol and independent Godot/Babylon network peers using native physics and authoritative recovery.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "The current demo exercises scheduling and simulated loss, not an interoperable real network protocol.",
+  "acceptance": [
+    {
+      "text": "Shared packet schema and cross-target golden vectors",
+      "met": false
+    },
+    {
+      "text": "Real two-peer transport tests",
+      "met": false
+    },
+    {
+      "text": "Explicit resync and checkpoint recovery with authoritative validation",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "REQUIREMENTS.md",
+    "games/babylon/INTEGRATION.md"
+  ],
+  "createdAt": "2026-12-24T19:58:07.149Z",
+  "updatedAt": "2026-12-24T19:58:07.149Z"
+}

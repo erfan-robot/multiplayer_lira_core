@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-db16-7c5c-98b2-8c4a47e6c01a",
+  "number": 4,
+  "title": "Pin the Deno-only Babylon dependency installation",
+  "kind": "task",
+  "description": "Reproduce deno task babylon:setup from a fresh Deno 2 checkout and capture the Deno dependency lockfile. Verify the native check and Vite build without a separate Node.js installation.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-d819-7bfd-8082-edfea6f64df6",
+  "why": "TOOL-064 is partial; pinned top-level packages alone do not guarantee repeatable transitive dependencies.",
+  "acceptance": [
+    {
+      "text": "Deno installation resolves from a fresh checkout",
+      "met": false
+    },
+    {
+      "text": "Deno lockfile is reviewed and tracked",
+      "met": false
+    },
+    {
+      "text": "Native smoke and production build pass with recorded Deno and dependency versions",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "REQUIREMENTS.md",
+    "games/babylon/deno.json"
+  ],
+  "createdAt": "2026-12-24T19:58:06.614Z",
+  "updatedAt": "2026-12-24T19:58:06.614Z"
+}

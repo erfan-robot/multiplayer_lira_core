@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-deb8-71c4-96d9-0f6b33522350",
+  "number": 11,
+  "title": "Design explicit checkpoint and resync recovery",
+  "kind": "task",
+  "description": "Specify checkpoint requests, overflow recovery, session epoch and authoritative correction. Include dynamic physics checkpoint contract and distinguish visual rewind sample from validated server actions.",
+  "status": "in_planning",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-dd2d-774f-96f2-b02ee5044029",
+  "why": "MIMICO-065/070/071 require deliberate recovery beyond the current later-ACK behavior.",
+  "acceptance": [
+    {
+      "text": "Checkpoint and resync state transitions described",
+      "met": false
+    },
+    {
+      "text": "Prolonged loss and stale epoch tests specified",
+      "met": false
+    },
+    {
+      "text": "Native motion and authority boundaries recorded",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "REQUIREMENTS.md"
+  ],
+  "createdAt": "2026-12-24T19:58:07.544Z",
+  "updatedAt": "2026-12-24T19:58:07.544Z"
+}

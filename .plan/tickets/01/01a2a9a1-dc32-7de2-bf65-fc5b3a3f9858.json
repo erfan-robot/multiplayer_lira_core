@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-dc32-7de2-bf65-fc5b3a3f9858",
+  "number": 6,
+  "title": "Native hierarchical Lira modules and project-aware writer",
+  "kind": "feature",
+  "description": "Plan the migration from package/area configuration and external IR visitor toward canonical Lira module identity, resolved project imports, and a stable external GDScript writer contract when upstream supports it.",
+  "status": "in_planning",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Remove redundant external layout metadata and preserve language-independent module boundaries without inventing target semantics.",
+  "acceptance": [
+    {
+      "text": "Published upstream contract with explicit module identity and writer compatibility",
+      "met": false
+    },
+    {
+      "text": "Minimal cross-module fixtures reproduce resolution and target-specific layout",
+      "met": false
+    },
+    {
+      "text": "No silent fallback or handwritten generated policy",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "https://github.com/mmilad/Lira/issues/75",
+    "https://github.com/mmilad/Lira/blob/develop/docs/planning/external-plugin-api-rfc.md",
+    "REQUIREMENTS.md"
+  ],
+  "createdAt": "2026-12-24T19:58:06.898Z",
+  "updatedAt": "2026-12-24T19:58:06.898Z"
+}

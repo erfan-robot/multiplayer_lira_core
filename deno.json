@@ -13,6 +13,8 @@
     "babylon:dev": "cd games/babylon && deno task dev",
     "babylon:build": "cd games/babylon && deno task build",
     "babylon:test": "cd games/babylon && deno task test:native",
-    "babylon:verify": "cd games/babylon && deno task verify"
+    "babylon:verify": "cd games/babylon && deno task verify",
+    "plan:setup": "deno install --no-save --node-modules-dir=auto --no-lock npm:@mmilad/plantool@0.1.3",
+    "plan": "deno run --no-lock --node-modules-dir=manual --allow-read --allow-write --allow-env --allow-sys --allow-run=git --allow-net=127.0.0.1:4000 npm:@mmilad/plantool@0.1.3"
   }
 }

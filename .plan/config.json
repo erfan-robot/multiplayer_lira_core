@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "projectId": "01a2a9a1-d5fd-7921-b715-03f89cec38ea",
+  "name": "Mimico Portable",
+  "key": "MIM",
+  "statuses": [
+    "todo",
+    "in_planning",
+    "in_progress",
+    "done",
+    "cancelled"
+  ],
+  "properties": {},
+  "createdAt": "2026-12-24T19:58:05.310Z"
+}

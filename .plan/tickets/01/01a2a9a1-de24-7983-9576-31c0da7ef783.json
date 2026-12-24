@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-de24-7983-9576-31c0da7ef783",
+  "number": 10,
+  "title": "Implement real independent-peer transport test",
+  "kind": "task",
+  "description": "After the wire contract is agreed, select transport adapters and verify two independent peers communicate with loss, delay and reordering; keep actual engine physics native.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-dd2d-774f-96f2-b02ee5044029",
+  "why": "MIMICO-066/069/071 are not satisfied by the single-process simulated packet link.",
+  "acceptance": [
+    {
+      "text": "Two independent peers actually exchange packets",
+      "met": false
+    },
+    {
+      "text": "ACK and snapshot flow bounded under impairment",
+      "met": false
+    },
+    {
+      "text": "Cross-engine interoperability or target limitations documented",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "REQUIREMENTS.md"
+  ],
+  "createdAt": "2026-12-24T19:58:07.396Z",
+  "updatedAt": "2026-12-24T19:58:07.396Z"
+}

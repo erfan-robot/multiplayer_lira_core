@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-dbc9-75ea-b53f-86ef782a49bc",
+  "number": 5,
+  "title": "Regenerate all core modules against the pinned Lira revision",
+  "kind": "task",
+  "description": "Use the authorized upstream Lira checkout pinned at b8df6297eb115b1b4c793c6dcc58b2c96d9f6c59; perform fresh generation and compare against the checked-in preview. Run the root verification pipeline and report all changes or diagnostics.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-d819-7bfd-8082-edfea6f64df6",
+  "why": "The imported preview was exercised, but fresh Lira compiler generation was not executed during the GitHub import.",
+  "acceptance": [
+    {
+      "text": "Exact Lira revision recorded",
+      "met": false
+    },
+    {
+      "text": "15 modules generated or blocked with explicit diagnostics",
+      "met": false
+    },
+    {
+      "text": "Compiler/runtime/Godot suites and output differences documented",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "REQUIREMENTS.md",
+    "README.md",
+    "LOCAL-VERIFICATION.md"
+  ],
+  "createdAt": "2026-12-24T19:58:06.793Z",
+  "updatedAt": "2026-12-24T19:58:06.793Z"
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9a1-da8a-76a9-ae7f-f50b28df128b",
+  "number": 3,
+  "title": "Verify the interactive Babylon/Havok lab",
+  "kind": "task",
+  "description": "Open the browser lab from a clean setup. Exercise controls, collision wall, local/WLAN/unstable profiles, pause/reset, and save the native browser report. This is not a real two-peer transport test.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-d819-7bfd-8082-edfea6f64df6",
+  "why": "Native headless smoke and bundling passed, but the live browser rendering and controls were not verified.",
+  "acceptance": [
+    {
+      "text": "Browser lab renders and responds to keyboard movement",
+      "met": false
+    },
+    {
+      "text": "Native collision and all network profiles exercised",
+      "met": false
+    },
+    {
+      "text": "Browser physics report saved with actual results and failures documented",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "games/babylon/INTEGRATION.md",
+    "LOCAL-VERIFICATION.md",
+    "REQUIREMENTS.md"
+  ],
+  "createdAt": "2026-12-24T19:58:06.474Z",
+  "updatedAt": "2026-12-24T19:58:06.474Z"
+}
