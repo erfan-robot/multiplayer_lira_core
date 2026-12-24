@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9ae-55b9-791d-ba3f-cc2f46dfdc82",
+  "ticketId": "01a2a9a1-dbc9-75ea-b53f-86ef782a49bc",
+  "body": "Exact upstream b8df629 regenerated 15/15 modules. 90/92 tracked generated/deployed files byte-identical; 2 manifest metadata changes only. Evidence retained in fixtures/poc07/fresh-generation-summary.json and LOCAL-VERIFICATION.md.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T20:11:44.441Z"
+}

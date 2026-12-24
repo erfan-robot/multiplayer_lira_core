@@ -20,3 +20,11 @@ The imported PoC07 source and the checked-in generated preview were tested from 
 | Vite 8.0.16 production build | Succeeded; large-chunk performance warning only |
 
 The Babylon native check used the installed pinned npm dependencies and Deno's manual node-modules mode; automatic Deno dependency resolution was interrupted in the test environment. Browser rendering and fresh generation via the separate Lira compiler checkout were not tested. No browser build artifacts or local runtime dependencies are committed.
+
+## Fresh Lira generation (MIM-5, 2026-12-24)
+
+Cloned the upstream Lira repository at the exact pinned revision `b8df6297eb115b1b4c793c6dcc58b2c96d9f6c59` (no upstream changes), and ran `deno task verify` in an isolated clean checkout with Deno 2.9.10 and Godot 4.8. All 10 stages succeeded: 15/15 modules freshly generated, 21 compiler/layout and 25 TypeScript runtime tests passed, 9 Godot package files deployed, 585 Godot conformance cases passed, both native adapter and input-port tests passed, and the Kristallrennen editor import and integration passed. The history-gap warning during the integration test is intentional.
+
+Compared all 92 tracked generated and deployed files against the previous verified preview. 90 were byte-identical; only the generation and deployment manifests changed their `buildKind` to `fresh` (plus generation-manifest trailing newline). No generated behavior or handwritten code changed. The summarized observed evidence is in [fixtures/poc07/fresh-generation-summary.json](fixtures/poc07/fresh-generation-summary.json).
+
+MIM-3 remains open: the Babylon production build was repeated successfully, but the isolated Chromium executable was missing and its download returned HTTP 403, so interactive browser controls and the browser-native report were not verified in this run.

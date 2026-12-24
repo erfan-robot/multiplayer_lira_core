@@ -1,6 +1,6 @@
 {
   "liraRevision": "b8df6297eb115b1b4c793c6dcc58b2c96d9f6c59",
-  "buildKind": "verified-upload-preview",
+  "buildKind": "fresh",
   "files": [
     "input/client_history.gd",
     "input/server_input_queue.gd",

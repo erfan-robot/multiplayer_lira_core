@@ -1,0 +1,98 @@
+{
+  "ticket": "MIM-5",
+  "date": "2026-12-24",
+  "projectInputCommit": "45a422bd1297dbe1ecde27324eabf94b681f3f24",
+  "liraRevision": "b8df6297eb115b1b4c793c6dcc58b2c96d9f6c59",
+  "denoVersion": "2.9.10",
+  "godotVersion": "4.8.stable.official.6b1d9928d",
+  "command": "deno task verify",
+  "buildKind": "fresh",
+  "moduleCount": 15,
+  "stages": [
+    {
+      "label": "Generation",
+      "ok": true,
+      "exitCode": 0,
+      "evidence": []
+    },
+    {
+      "label": "Compiler regression tests",
+      "ok": true,
+      "exitCode": 0,
+      "evidence": [
+        "21 passed | 0 failed"
+      ]
+    },
+    {
+      "label": "TypeScript runtime tests",
+      "ok": true,
+      "exitCode": 0,
+      "evidence": [
+        "25 passed | 0 failed"
+      ]
+    },
+    {
+      "label": "Deploy Mimico to Kristallrennen",
+      "ok": true,
+      "exitCode": 0,
+      "evidence": [
+        "MIMICO_DEPLOY_COMPLETE files=9"
+      ]
+    },
+    {
+      "label": "Godot executable",
+      "ok": true,
+      "exitCode": 0,
+      "evidence": []
+    },
+    {
+      "label": "Godot runtime tests",
+      "ok": true,
+      "exitCode": 0,
+      "evidence": [
+        "MIMICO_TEST_COMPLETE cases=585 failures=0"
+      ]
+    },
+    {
+      "label": "Godot native adapter contract",
+      "ok": true,
+      "exitCode": 0,
+      "evidence": [
+        "MIMICO_ADAPTER_COMPLETE failures=0"
+      ]
+    },
+    {
+      "label": "Godot native input ports",
+      "ok": true,
+      "exitCode": 0,
+      "evidence": [
+        "MIMICO_INPUT_PORT_COMPLETE failures=0"
+      ]
+    },
+    {
+      "label": "Kristallrennen editor import",
+      "ok": true,
+      "exitCode": 0,
+      "evidence": []
+    },
+    {
+      "label": "Kristallrennen integration",
+      "ok": true,
+      "exitCode": 0,
+      "evidence": [
+        "MIMICO_GAME_INTEGRATION_COMPLETE failures=0"
+      ]
+    }
+  ],
+  "trackedOutputFilesCompared": 92,
+  "byteIdenticalFiles": 90,
+  "metadataOnlyChanges": [
+    "games/kristallrennen/mimico/portable/generated/deployment.json",
+    "generated/manifest.json"
+  ],
+  "limitations": [
+    "Godot editor generated local UID files; they are excluded from this verification commit.",
+    "The intentional history-gap recovery warning in the Kristallrennen test was observed.",
+    "Interactive Babylon browser verification remains open under MIM-3; the separately repeated Vite production build succeeded."
+  ]
+}
