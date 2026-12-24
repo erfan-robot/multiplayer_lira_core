@@ -5,7 +5,7 @@
   "title": "Inventory current input and snapshot payload contracts",
   "kind": "task",
   "description": "Read the existing Lira core and both native integration adapters. Document current fields, integer domains, native-only values and gaps; no protocol or engine behavior changes.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -33,5 +33,10 @@
     "adapters/typescript/input_ports.ts"
   ],
   "createdAt": "2026-12-24T20:19:09.048Z",
-  "updatedAt": "2026-12-24T20:19:09.048Z"
+  "updatedAt": "2026-12-24T20:41:57.888Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T20:41:57.856Z",
+    "expiresAt": "2026-12-24T22:41:57.856Z"
+  }
 }

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9ca-020c-73ab-8799-efece0d1a272",
+  "ticketId": "01a2a9b5-1e78-700b-a449-a5672ad710d7",
+  "body": "Automated cycle start: read the actual current input/snapshot and native adapter definitions, document known fields and limits, and keep unresolved wire-contract decisions separate. No runtime or protocol behavior changes.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T20:41:58.028Z"
+}
