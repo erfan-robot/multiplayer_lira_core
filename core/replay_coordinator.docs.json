@@ -1,0 +1,11 @@
+{
+  "summary": "Owns the authoritative tick and prediction frontier. Call only at the simulation boundary.",
+  "methods": {
+    "can_accept_snapshot": "Check monotonic server tick and non-regressing ACK before restoring a validated native snapshot.",
+    "commit_snapshot": "Commit metadata only after the native restore succeeds. Reset the prediction frontier to the acknowledged sequence.",
+    "plan_steps": "Select outstanding sequences in ascending input order. Do not advance the frontier until a native simulation step succeeds.",
+    "complete_step": "Advance the frontier after one successfully applied input.",
+    "reset_values": "Reset the metadata for a new session.",
+    "is_replay": "Identify previously predicted commands after a correction, for diagnostics; simulation must not emit irreversible effects."
+  }
+}

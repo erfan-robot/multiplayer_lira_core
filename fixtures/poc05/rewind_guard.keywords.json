@@ -1,0 +1,7 @@
+[
+  {
+    "name": "rewind_guard.keywords.json",
+    "target": "keywords",
+    "code": "{\n  \"keywords\": [\n    \"decl.class\",\n    \"decl.method\",\n    \"expr.binary.!=\",\n    \"expr.binary.*\",\n    \"expr.binary.<\",\n    \"expr.binary.>\",\n    \"expr.literal.number\",\n    \"expr.ref\",\n    \"mod.export\",\n    \"stmt.if\",\n    \"stmt.return\",\n    \"type.number\"\n  ],\n  \"targets\": {\n    \"ts\": [],\n    \"py\": [],\n    \"lira\": []\n  }\n}"
+  }
+]

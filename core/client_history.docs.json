@@ -1,0 +1,10 @@
+{
+  "summary": "Retains bounded unacknowledged IDs and records evicted history for explicit resynchronization.",
+  "methods": {
+    "append_sequence": "Accept strictly ascending IDs, above ACK, with capacity 240.",
+    "acknowledge": "Remove confirmed input prefix; stale ACKs have no effect.",
+    "needs_resync": "Return 1 if a snapshot ACK predates the highest locally evicted input; replay cannot reconstruct the missing prefix.",
+    "batch_indices": "Preserve original oldest, optional future bridge, and newest batch selection.",
+    "resume_from_checkpoint": "Rebase history after an explicit authoritative session checkpoint."
+  }
+}

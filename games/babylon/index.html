@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mimico · Babylon Physics Lab</title></head>
+<body>
+  <main>
+    <header class="top"><div><div class="brand"><span class="logo">M</span><span>Mimico<span class="muted"> / Babylon.js</span></span></div><h1>Multiplayer Physics Lab</h1></div><div id="status" role="status" class="status">Havok wird geladen …</div></header>
+    <div class="layout">
+      <section class="viewport">
+        <canvas id="arena" tabindex="0" aria-label="Spielarena"></canvas>
+        <div class="overlay"><span class="tick" id="tick">Tick 0</span><span>WASD / Pfeile · Shift: Sprint</span></div>
+        <div class="legend"><span><i class="mint"></i>Client (Prediction)</span><span><i class="purple"></i>Server (live)</span><span><i class="amber"></i>Snapshot (verzögert)</span><span><i class="blue"></i>Rewind-Probe</span></div>
+      </section>
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Netzwerk</h2>
+          <label for="profile">Verbindungsprofil</label>
+          <select id="profile"><option value="local">Lokal · 16 ms</option><option value="wifi" selected>WLAN · 85 ms / 10 % Verlust</option><option value="rough">Instabil · 150 ms / 22 % Verlust</option></select>
+          <div class="help" id="profile-info">Simulierte Einweg-Latenz. Kein echter Netzwerkserver.</div>
+          <div class="buttons"><button id="pause">Pause</button><button id="reset">Zurücksetzen</button></div>
+        </section>
+        <section class="panel">
+          <h2>Prediction &amp; Reconciliation</h2>
+          <div class="metrics">
+            <div><span>Server ACK</span><strong id="ack">—</strong></div><div><span>Client-Prediction</span><strong id="predicted">—</strong></div>
+            <div><span>Offene Inputs</span><strong id="pending">—</strong></div><div><span>Replay-Schritte</span><strong id="replays">—</strong></div>
+            <div><span>Snapshots korrigiert</span><strong id="corrections">—</strong></div><div><span>Raw rollback</span><strong id="rollback">—</strong></div>
+          </div>
+          <div class="rule"></div>
+          <h2>Transport &amp; Snapshot</h2>
+          <div class="metrics">
+            <div><span>Input-Verlust</span><strong id="input-drops">—</strong></div><div><span>Snapshot-Verlust</span><strong id="snapshot-drops">—</strong></div>
+            <div><span>Hold / Skip</span><strong id="hold-skip">—</strong></div><div><span>Render-Delay</span><strong id="delay">—</strong></div>
+            <div><span>Jitter (Ticks)</span><strong id="jitter">—</strong></div><div><span>Stale Snapshots</span><strong id="discarded">—</strong></div>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Native Integration</h2>
+          <p class="help">Prüft Boden- und Wandkontakt, Rücksetzen, Replay, Paketverlust und Konvergenz mit Havok.</p>
+          <div class="buttons"><button id="smoke" class="primary">Physik testen</button><button id="export">Report speichern</button></div>
+          <div id="smoke-result" class="help" role="status">Noch nicht getestet.</div>
+        </section>
+      </aside>
+    </div>
+    <footer><span>Core: Lira → TypeScript</span><span id="revision">Native Physik: Babylon.js / Havok</span></footer>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body></html>

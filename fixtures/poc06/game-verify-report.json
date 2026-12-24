@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Deploy Mimico to Kristallrennen",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "MIMICO_DEPLOY_COMPLETE files=9\n",
+    "stderr": "\u001b[0m\u001b[32mTask\u001b[0m \u001b[0m\u001b[36mdeploy:godot\u001b[0m deno run --allow-read --allow-write=games/kristallrennen/mimico/portable/generated tools/deploy-godot.ts\n"
+  },
+  {
+    "label": "Godot executable",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "4.8.stable.official.6b1d9928d\r\n",
+    "stderr": ""
+  },
+  {
+    "label": "Kristallrennen editor import",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\r\n\r\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Started Projektinitialisierung (5 steps)\u001b[39m\u001b[0m\r\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Dateistruktur einlesen …\u001b[39m\u001b[0m\r\n[  16% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Globale Klassennamen laden …\u001b[39m\u001b[0m\r\n[  33% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | GDExtensions verifizieren …\u001b[39m\u001b[0m\r\n[  50% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Autoload-Skripte erstellen …\u001b[39m\u001b[0m\r\n[  66% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Plugins initialisieren …\u001b[39m\u001b[0m\r\n[  83% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Dateiscan starten …\u001b[39m\u001b[0m\r\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mfirst_scan_filesystem\u001b[22m\r\n\u001b[0m\r\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | Started Globale Klassen registrieren … (9 steps)\u001b[39m\u001b[0m\r\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\r\n[  10% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\r\n[  20% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\r\n[  30% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\r\n[  40% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\r\n[  50% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\r\n[  60% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\r\n[  70% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\r\n[  80% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\r\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mupdate_scripts_classes\u001b[22m\r\n\u001b[0m\r\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Editor wird geladen (5 steps)\u001b[39m\u001b[0m\r\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Editor-Layout wird geladen …\u001b[39m\u001b[0m\r\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Docks werden geladen …\u001b[39m\u001b[0m\r\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\r\n\u001b[0m\r\n",
+    "stderr": ""
+  },
+  {
+    "label": "Kristallrennen integration",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\r\n\r\nMIMICO_GAME_INTEGRATION_COMPLETE failures=0\r\n",
+    "stderr": "WARNING: Mimico: replay paused until authority ACK covers evicted input history\r\n   at: push_warning (core/variant/variant_utility.cpp:1034)\r\n   GDScript backtrace (most recent call first):\r\n       [0] predict (res://mimico/systems/prediction/mimico_replay_driver.gd:110)\r\n       [1] _test_physics (res://tests/portable_integration.gd:138)\r\n"
+  }
+]

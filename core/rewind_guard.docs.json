@@ -1,0 +1,7 @@
+{
+  "summary": "Rewind availability and discontinuity guards; world history and queries remain native.",
+  "methods": {
+    "can_sample": "Check whether a historical render tick lies inside a retained time window.",
+    "can_interpolate": "Reject interpolation across generation or teleport changes."
+  }
+}

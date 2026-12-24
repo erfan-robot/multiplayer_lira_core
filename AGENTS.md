@@ -1,0 +1,12 @@
+# Architecture rules
+- Edit core/*.lira for behavior; generated files are disposable.
+- Entity: identity and lifecycle. Value object: data and invariants. Manager: owns state and lifecycle. Service: stateless domain operations. Repository: persistence boundary. Adapter: engine or transport integration. These are conventions, not Lira keywords.
+- Keep engine APIs outside core. Do not create layers without a concrete responsibility.
+- Preserve original behavior unless a change is documented and tested.
+- Use readable names, short methods and symbol documentation in core/docs.json.
+- Unsupported backend constructs must fail; never silently approximate semantics.
+- Record compiler revision, diagnostics and failing minimal examples in REQUIREMENTS.md.
+- GDScript backend consumes validated Lira JSON v1/v2 only. Do not add a fallback source parser.
+- Preserve actual native physics engines. The portable core orchestrates; engine/game adapters own checkpoint, collision and motion implementation.
+- Distinguish compiler validation, backend support, generation and runtime conformance. Never label an unexecuted test as passing.
+- Define numeric domain and engine adapter contract; unsupported semantics must not silently lower.

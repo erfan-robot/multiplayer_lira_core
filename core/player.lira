@@ -1,0 +1,11 @@
+module player
+
+define export class PlayerEntity
+  define property generation: number = 0
+  define property teleport_id: number = 0
+  define method matches_identity(generation: number, teleport_id: number) -> number
+    if generation != this.generation
+      return 0
+    if teleport_id != this.teleport_id
+      return 0
+    return 1

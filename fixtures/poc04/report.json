@@ -1,0 +1,115 @@
+{
+  "liraRevision": "b8df6297eb115b1b4c793c6dcc58b2c96d9f6c59",
+  "modules": [
+    {
+      "module": "input_history",
+      "role": "Manager",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 2,
+      "facts": "available",
+      "keywords": "available"
+    },
+    {
+      "module": "input_queue",
+      "role": "Manager",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 2,
+      "facts": "available",
+      "keywords": "available"
+    },
+    {
+      "module": "reconciliation",
+      "role": "Service",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 1,
+      "facts": "available",
+      "keywords": "available"
+    },
+    {
+      "module": "snapshot_buffer",
+      "role": "Manager",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 2,
+      "facts": "available",
+      "keywords": "available"
+    },
+    {
+      "module": "inventory",
+      "role": "Entity",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 1,
+      "facts": "available",
+      "keywords": "available"
+    },
+    {
+      "module": "player",
+      "role": "Entity",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 2,
+      "facts": "available",
+      "keywords": "available"
+    },
+    {
+      "module": "movement_state",
+      "role": "StateMachine",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 2,
+      "facts": "available",
+      "keywords": "available"
+    },
+    {
+      "module": "replay_coordinator",
+      "role": "Manager",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 2,
+      "facts": "available",
+      "keywords": "available"
+    },
+    {
+      "module": "snapshot_timeline",
+      "role": "Manager",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 2,
+      "facts": "available",
+      "keywords": "available"
+    },
+    {
+      "module": "rewind_guard",
+      "role": "Service",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 2,
+      "facts": "available",
+      "keywords": "available"
+    },
+    {
+      "module": "interpolation",
+      "role": "Service",
+      "lira": "generated",
+      "typescript": "generated",
+      "gdscript": "generated",
+      "irVersion": 1,
+      "facts": "available",
+      "keywords": "available"
+    }
+  ]
+}

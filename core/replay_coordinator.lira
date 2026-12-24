@@ -1,0 +1,60 @@
+module replay_coordinator
+
+define export class ReplayCoordinator
+  define property last_authority_tick: number = -1
+  define property last_ack: number = 0
+  define property last_predicted: number = 0
+  define property initialized: number = 0
+  define property replay_frontier: number = 0
+
+  define method can_accept_snapshot(tick: number, ack: number) -> number
+    if tick <= this.last_authority_tick
+      return 0
+    if ack < this.last_ack
+      return 0
+    return 1
+
+  define method commit_snapshot(tick: number, ack: number) -> number
+    if tick <= this.last_authority_tick
+      return 0
+    if ack < this.last_ack
+      return 0
+    set this.replay_frontier = this.last_predicted
+    set this.last_authority_tick = tick
+    set this.last_ack = ack
+    set this.last_predicted = ack
+    set this.initialized = 1
+    return 1
+
+  define method plan_steps(pending: list[number]) -> list[number]
+    define variable result: list[number] = list()
+    if this.initialized == 0
+      return result
+    define variable frontier: number = this.last_predicted
+    define variable i: number = 0
+    while i < pending.length
+      if pending[i] > frontier
+        call append(result, pending[i])
+        assign frontier = pending[i]
+      assign i = i + 1
+    return result
+
+  define method is_replay(sequence: number) -> number
+    if sequence <= this.replay_frontier
+      return 1
+    return 0
+
+  define method complete_step(sequence: number) -> number
+    if this.initialized == 0
+      return 0
+    if sequence <= this.last_predicted
+      return 0
+    set this.last_predicted = sequence
+    return 1
+
+  define method reset_values()
+    set this.last_authority_tick = -1
+    set this.last_ack = 0
+    set this.last_predicted = 0
+    set this.initialized = 0
+    set this.replay_frontier = 0

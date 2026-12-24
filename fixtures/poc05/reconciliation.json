@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "ir": {
+    "module": {
+      "id": "mod_reconciliation",
+      "op": "module",
+      "name": "reconciliation"
+    },
+    "body": [
+      {
+        "id": "decl_ReconciliationService",
+        "op": "define",
+        "kind": "class",
+        "name": "ReconciliationService",
+        "modifiers": {
+          "export": true
+        },
+        "extends": null,
+        "implements": [],
+        "members": [
+          {
+            "id": "decl_last_ack",
+            "op": "define",
+            "kind": "property",
+            "name": "last_ack",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_accept_ack",
+            "op": "define",
+            "kind": "method",
+            "name": "accept_ack",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "sequence",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_1",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<=",
+                  "left": {
+                    "kind": "ref",
+                    "name": "sequence"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "last_ack"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_2",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_3",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "last_ack"
+                  ]
+                },
+                "value": {
+                  "kind": "ref",
+                  "name": "sequence"
+                }
+              },
+              {
+                "id": "stmt_4",
+                "op": "return",
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "decl_should_replay",
+            "op": "define",
+            "kind": "method",
+            "name": "should_replay",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "sequence",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_5",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "ref",
+                    "name": "sequence"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "last_ack"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_6",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 1
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_7",
+                "op": "return",
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

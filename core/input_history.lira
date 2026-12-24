@@ -1,0 +1,46 @@
+module input_history
+
+define export class InputHistoryManager
+  define property last_ack: number = 0
+  define property dropped_history: number = 0
+  define property pending: list[number] = list()
+  define method append_frame(sequence: number)
+    if this.pending.length >= 240
+      set this.pending = call this.pending.slice(1)
+      set this.dropped_history = this.dropped_history + 1
+    call append(this.pending, sequence)
+  define method acknowledge(sequence: number)
+    if sequence <= this.last_ack
+      return
+    set this.last_ack = sequence
+    define variable count: number = 0
+    while count < this.pending.length
+      if this.pending[count] > sequence
+        break
+      assign count = count + 1
+    set this.pending = call this.pending.slice(count)
+  define method batch_indices() -> list[number]
+    define variable indices: list[number] = list()
+    if this.pending.length == 0
+      return indices
+    call append(indices, 0)
+    if this.pending.length > 120
+      define variable i: number = 1
+      while i < this.pending.length
+        if this.pending[i] == this.last_ack + 120
+          call append(indices, i)
+          break
+        assign i = i + 1
+    define variable start: number = this.pending.length - (10 - indices.length)
+    if start < 1
+      assign start = 1
+    while start < this.pending.length
+      if not call indices.includes(start)
+        call append(indices, start)
+      assign start = start + 1
+    return indices
+  define method reset_values()
+    set this.last_ack = 0
+    set this.dropped_history = 0
+    define variable empty: list[number] = list()
+    set this.pending = empty

@@ -1,0 +1,220 @@
+{
+  "version": 2,
+  "ir": {
+    "module": {
+      "id": "mod_snapshot_buffer",
+      "op": "module",
+      "name": "snapshot_buffer"
+    },
+    "body": [
+      {
+        "id": "decl_SnapshotBuffer",
+        "op": "define",
+        "kind": "class",
+        "name": "SnapshotBuffer",
+        "modifiers": {
+          "export": true
+        },
+        "extends": null,
+        "implements": [],
+        "members": [
+          {
+            "id": "decl_newest",
+            "op": "define",
+            "kind": "property",
+            "name": "newest",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": -1
+            }
+          },
+          {
+            "id": "decl_max_frames",
+            "op": "define",
+            "kind": "property",
+            "name": "max_frames",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 90
+            }
+          },
+          {
+            "id": "decl_insert_tick",
+            "op": "define",
+            "kind": "method",
+            "name": "insert_tick",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "tick",
+                "type": "number"
+              },
+              {
+                "name": "duplicate",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_1",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "==",
+                  "left": {
+                    "kind": "ref",
+                    "name": "duplicate"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 1
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_2",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_3",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">=",
+                  "left": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "newest"
+                    ]
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 0
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_4",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": "<",
+                      "left": {
+                        "kind": "ref",
+                        "name": "tick"
+                      },
+                      "right": {
+                        "kind": "binary",
+                        "op": "-",
+                        "left": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "newest"
+                          ]
+                        },
+                        "right": {
+                          "kind": "binary",
+                          "op": "*",
+                          "left": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "max_frames"
+                            ]
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 4
+                          }
+                        }
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_5",
+                        "op": "return",
+                        "value": {
+                          "kind": "literal",
+                          "type": "number",
+                          "value": 0
+                        }
+                      }
+                    ],
+                    "else": null
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_6",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "ref",
+                    "name": "tick"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "newest"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_7",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "newest"
+                      ]
+                    },
+                    "value": {
+                      "kind": "ref",
+                      "name": "tick"
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_8",
+                "op": "return",
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

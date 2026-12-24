@@ -1,0 +1,67 @@
+module snapshot_clock
+
+define export class AdaptiveSnapshotClock
+  define property newest: number = -1
+  define property arrival_ms: number = -1
+  define property jitter_ticks: number = 0
+  define property render_tick: number = -1
+  define property delay_ticks: number = 6
+  define property minimum_delay: number = 6
+  define property maximum_delay: number = 18
+  define property max_extrapolation: number = 2
+
+  define method observe(tick: number, now_ms: number, tick_rate: number) -> number
+    if tick <= this.newest
+      return 0
+    if now_ms < this.arrival_ms
+      return 0
+    if this.newest >= 0
+      define variable elapsed: number = (now_ms - this.arrival_ms) * tick_rate / 1000
+      define variable deviation: number = elapsed - (tick - this.newest)
+      if deviation < 0
+        assign deviation = 0 - deviation
+      if deviation > this.maximum_delay
+        assign deviation = this.maximum_delay
+      set this.jitter_ticks = this.jitter_ticks + (deviation - this.jitter_ticks) * 0.1
+    set this.newest = tick
+    set this.arrival_ms = now_ms
+    return 1
+
+  define method advance(now_ms: number, delta_seconds: number, tick_rate: number, blend: number) -> number
+    if this.newest < 0
+      return this.render_tick
+    define variable desired: number = this.minimum_delay + this.jitter_ticks * 2
+    if desired > this.maximum_delay
+      assign desired = this.maximum_delay
+    if desired < this.minimum_delay
+      assign desired = this.minimum_delay
+    set this.delay_ticks = this.delay_ticks + (desired - this.delay_ticks) * blend
+    define variable elapsed: number = (now_ms - this.arrival_ms) * tick_rate / 1000
+    if elapsed < 0
+      assign elapsed = 0
+    if elapsed > this.delay_ticks + this.max_extrapolation
+      assign elapsed = this.delay_ticks + this.max_extrapolation
+    define variable target: number = this.newest + elapsed - this.delay_ticks
+    define variable error: number = target - this.render_tick
+    define variable abs_error: number = error
+    if abs_error < 0
+      assign abs_error = 0 - abs_error
+    if this.render_tick < 0
+      set this.render_tick = target
+      if this.render_tick < 0
+        set this.render_tick = 0
+    else
+      if abs_error > this.maximum_delay * 2
+        set this.render_tick = target
+        if this.render_tick < 0
+          set this.render_tick = 0
+      else
+        define variable scale: number = 1 + error * 0.08
+        if scale < 0.85
+          assign scale = 0.85
+        if scale > 1.15
+          assign scale = 1.15
+        set this.render_tick = this.render_tick + delta_seconds * tick_rate * scale
+    if this.render_tick > this.newest + this.max_extrapolation
+      set this.render_tick = this.newest + this.max_extrapolation
+    return this.render_tick

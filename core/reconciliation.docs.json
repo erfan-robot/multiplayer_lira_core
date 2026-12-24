@@ -1,0 +1,7 @@
+{
+  "summary": "Sequence and replay eligibility; not a full replay driver.",
+  "methods": {
+    "accept_ack": "Sequence and replay eligibility; not a full replay driver.",
+    "should_replay": "Sequence and replay eligibility; not a full replay driver."
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "module": "input_history",
+    "lira": "generated",
+    "gdscript": "generated"
+  },
+  {
+    "module": "input_queue",
+    "lira": "generated",
+    "gdscript": "generated"
+  },
+  {
+    "module": "reconciliation",
+    "lira": "generated",
+    "gdscript": "generated"
+  },
+  {
+    "module": "snapshot_buffer",
+    "lira": "generated",
+    "gdscript": "generated"
+  },
+  {
+    "module": "inventory",
+    "lira": "generated",
+    "gdscript": "generated"
+  },
+  {
+    "module": "player",
+    "lira": "generated",
+    "gdscript": "generated"
+  },
+  {
+    "module": "movement_state",
+    "lira": "generated",
+    "gdscript": "generated"
+  }
+]

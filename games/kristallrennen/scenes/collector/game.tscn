@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/collector/game.gd" id="game"]
+[ext_resource type="Script" path="res://scenes/collector/crystal.gd" id="crystal"]
+[ext_resource type="PackedScene" path="res://scenes/collector/player.tscn" id="player"]
+[ext_resource type="Script" path="res://mimico/common/game_state/game_state_manager.gd" id="manager"]
+[ext_resource type="Script" path="res://mimico/common/game_state/server_simulation.gd" id="server"]
+[ext_resource type="Script" path="res://mimico/common/game_state/client_view.gd" id="view"]
+
+[sub_resource type="StandardMaterial3D" id="mint"]
+albedo_color = Color(0.1, 0.95, 0.78, 1)
+
+[sub_resource type="StandardMaterial3D" id="coral"]
+albedo_color = Color(1, 0.28, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(1, 0.74, 0.09, 1)
+emission_enabled = true
+emission = Color(0.6, 0.3, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="navy"]
+albedo_color = Color(0.11, 0.19, 0.32, 1)
+
+[sub_resource type="BoxMesh" id="floor"]
+material = SubResource("navy")
+size = Vector3(16, 0.4, 10)
+
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size = Vector3(16, 0.4, 10)
+
+[sub_resource type="WorldBoundaryShape3D" id="boundary"]
+
+[sub_resource type="SphereShape3D" id="pickup"]
+radius = 0.65
+
+[sub_resource type="BoxMesh" id="gem"]
+material = SubResource("gold")
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.025, 0.045, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.9, 1, 1)
+ambient_light_energy = 0.6
+
+[node name="Collector" type="Node3D"]
+script = ExtResource("game")
+
+[node name="StateManager" type="Node" parent="." node_paths=PackedStringArray("simulation","view")]
+script = ExtResource("manager")
+simulation = NodePath("ServerSimulation")
+view = NodePath("ClientView")
+
+[node name="ServerSimulation" type="Node" parent="StateManager"]
+script = ExtResource("server")
+
+[node name="ClientView" type="Node" parent="StateManager"]
+script = ExtResource("view")
+sync_player_bodies = true
+
+[node name="Arena" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Arena"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("floor")
+
+[node name="Ground" type="CollisionShape3D" parent="Arena"]
+position = Vector3(0, -0.2, 0)
+shape = SubResource("floor_shape")
+
+[node name="Left" type="CollisionShape3D" parent="Arena"]
+position = Vector3(-8, 0, 0)
+rotation = Vector3(0, 0, -1.570796)
+shape = SubResource("boundary")
+
+[node name="Right" type="CollisionShape3D" parent="Arena"]
+position = Vector3(8, 0, 0)
+rotation = Vector3(0, 0, 1.570796)
+shape = SubResource("boundary")
+
+[node name="Back" type="CollisionShape3D" parent="Arena"]
+position = Vector3(0, 0, -5)
+rotation = Vector3(1.570796, 0, 0)
+shape = SubResource("boundary")
+
+[node name="Front" type="CollisionShape3D" parent="Arena"]
+position = Vector3(0, 0, 5)
+rotation = Vector3(-1.570796, 0, 0)
+shape = SubResource("boundary")
+
+[node name="Mint" parent="." instance=ExtResource("player")]
+
+[node name="Body" parent="Mint" index="0"]
+position = Vector3(-4, 0, 0)
+
+[node name="Actor" parent="Mint" index="2"]
+position = Vector3(-4, 0, 0)
+
+[node name="Avatar" parent="Mint/Actor" index="0"]
+material_override = SubResource("mint")
+
+[node name="Coral" parent="." instance=ExtResource("player")]
+
+[node name="Body" parent="Coral" index="0"]
+position = Vector3(4, 0, 0)
+
+[node name="Actor" parent="Coral" index="2"]
+position = Vector3(4, 0, 0)
+
+[node name="Avatar" parent="Coral/Actor" index="0"]
+material_override = SubResource("coral")
+
+[node name="Crystal" type="Area3D" parent="."]
+position = Vector3(0, 0.75, 0)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="Crystal"]
+shape = SubResource("pickup")
+
+[node name="Gem" type="MeshInstance3D" parent="Crystal"]
+rotation = Vector3(0.75, 0.6, 0.75)
+mesh = SubResource("gem")
+
+[node name="Entity" type="Node" parent="Crystal" node_paths=PackedStringArray("pickup","score")]
+script = ExtResource("crystal")
+entity_id = &"round.crystal"
+pickup = NodePath("..")
+score = NodePath("../../HUD/Score")
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-1, -0.55, 0)
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 18, 9)
+rotation = Vector3(-1.107149, 0, 0)
+projection = 1
+size = 14
+environment = SubResource("env")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Score" type="Label" parent="HUD"]
+anchor_right = 1.0
+offset_top = 12.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+text = "KRISTALLRENNEN"
+
+[node name="Modes" type="Label" parent="HUD"]
+anchor_right = 1.0
+offset_top = 46.0
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="HUD"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+anchor_right = 1.0
+offset_top = -58.0
+horizontal_alignment = 1
+text = "Im ersten Fenster hosten, im zweiten beitreten"
+
+[node name="Buttons" type="HBoxContainer" parent="HUD"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -155.0
+offset_right = 155.0
+offset_top = 56.0
+theme_override_constants/separation = 12
+
+[node name="Host" type="Button" parent="HUD/Buttons"]
+custom_minimum_size = Vector2(148, 42)
+text = "Spiel hosten"
+
+[node name="Join" type="Button" parent="HUD/Buttons"]
+custom_minimum_size = Vector2(148, 42)
+text = "Beitreten"
+
+[connection signal="pressed" from="HUD/Buttons/Host" to="." method="_host"]
+[connection signal="pressed" from="HUD/Buttons/Join" to="." method="_join"]
+[connection signal="body_entered" from="Crystal" to="Crystal/Entity" method="_on_body_entered"]
+
+[editable path="Mint"]
+[editable path="Coral"]

@@ -1,0 +1,20 @@
+module rewind_guard
+
+define export class RewindGuard
+  define method can_sample(request_milli: number, oldest_tick: number, newest_tick: number) -> number
+    if oldest_tick < 0
+      return 0
+    if newest_tick < oldest_tick
+      return 0
+    if request_milli < oldest_tick * 1000
+      return 0
+    if request_milli > newest_tick * 1000
+      return 0
+    return 1
+
+  define method can_interpolate(old_generation: number, old_teleport: number, next_generation: number, next_teleport: number) -> number
+    if old_generation != next_generation
+      return 0
+    if old_teleport != next_teleport
+      return 0
+    return 1

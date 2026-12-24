@@ -1,0 +1,125 @@
+module server_input_queue
+
+define export class ServerInputQueue
+  define property ack: number = 0
+  define property pending: list[number] = list()
+  define property missing: number = 0
+  define property rejected: number = 0
+  define property duplicates: number = 0
+  define property skipped: number = 0
+  define property startup_ticks: number = 2
+  define property hold_ticks: number = 6
+  define property max_backlog: number = 12
+  define property latest: number = 0
+  define property started: number = 0
+  define property warmup: number = 0
+  define property starved: number = 0
+  define property last_sequence: number = 0
+
+  define method submit_batch(sequences: list[number]) -> list[number]
+    define variable accepted: list[number] = list()
+    if sequences.length > 10
+      set this.rejected = this.rejected + 1
+      return accepted
+    define variable i: number = 0
+    while i < sequences.length
+      define variable sequence: number = sequences[i]
+      if sequence < 0
+        set this.rejected = this.rejected + 1
+      else
+        if sequence > 2147483647
+          set this.rejected = this.rejected + 1
+        else
+          if sequence <= this.ack
+            set this.duplicates = this.duplicates + 1
+          else
+            if call this.pending.includes(sequence)
+              set this.duplicates = this.duplicates + 1
+            else
+              if sequence > this.ack + 120
+                set this.rejected = this.rejected + 1
+              else
+                call append(this.pending, sequence)
+                call append(accepted, i)
+                if sequence > this.latest
+                  set this.latest = sequence
+      assign i = i + 1
+    return accepted
+
+  define method consume() -> list[number]
+    define variable decision: list[number] = list()
+    if this.started == 0
+      if this.pending.length == 0
+        call append(decision, 0)
+        call append(decision, this.ack)
+        call append(decision, this.last_sequence)
+        return decision
+      if this.warmup < this.startup_ticks
+        set this.warmup = this.warmup + 1
+        call append(decision, 0)
+        call append(decision, this.ack)
+        call append(decision, this.last_sequence)
+        return decision
+      set this.started = 1
+    if this.latest - this.ack > this.max_backlog
+      if this.pending.length > 0
+        define variable threshold: number = this.startup_ticks
+        if threshold < 1
+          assign threshold = 1
+        define variable cutoff: number = this.latest - threshold
+        define variable selected: number = this.latest
+        define variable i: number = 0
+        while i < this.pending.length
+          define variable candidate: number = this.pending[i]
+          if candidate >= cutoff
+            if candidate < selected
+              assign selected = candidate
+          assign i = i + 1
+        set this.skipped = this.skipped + selected - this.ack - 1
+        set this.ack = selected - 1
+    define variable next_sequence: number = this.ack + 1
+    define variable exact: number = 0
+    if call this.pending.includes(next_sequence)
+      set this.last_sequence = next_sequence
+      set this.ack = next_sequence
+      set this.starved = 0
+      assign exact = 1
+    else
+      set this.missing = this.missing + 1
+      set this.starved = this.starved + 1
+      if this.pending.length > 0
+        set this.ack = next_sequence
+      else
+        if this.starved <= this.hold_ticks
+          set this.ack = next_sequence
+    define variable retained: list[number] = list()
+    define variable j: number = 0
+    while j < this.pending.length
+      if this.pending[j] > this.ack
+        call append(retained, this.pending[j])
+      assign j = j + 1
+    set this.pending = retained
+    if exact == 1
+      call append(decision, 1)
+    else
+      if this.starved <= this.hold_ticks
+        call append(decision, 2)
+      else
+        call append(decision, 3)
+    call append(decision, this.ack)
+    call append(decision, this.last_sequence)
+    return decision
+
+  define method resume_from_checkpoint(sequence: number)
+    set this.ack = sequence
+    set this.last_sequence = sequence
+    set this.latest = sequence
+    set this.started = 0
+    set this.warmup = 0
+    set this.starved = 0
+    set this.missing = 0
+    set this.rejected = 0
+    set this.duplicates = 0
+    set this.skipped = 0
+    define variable empty: list[number] = list()
+    set this.pending = empty

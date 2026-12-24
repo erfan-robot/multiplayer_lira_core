@@ -1,0 +1,274 @@
+{
+  "version": 2,
+  "ir": {
+    "module": {
+      "id": "mod_input_queue",
+      "op": "module",
+      "name": "input_queue"
+    },
+    "body": [
+      {
+        "id": "decl_InputQueue",
+        "op": "define",
+        "kind": "class",
+        "name": "InputQueue",
+        "modifiers": {
+          "export": true
+        },
+        "extends": null,
+        "implements": [],
+        "members": [
+          {
+            "id": "decl_ack",
+            "op": "define",
+            "kind": "property",
+            "name": "ack",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_duplicates",
+            "op": "define",
+            "kind": "property",
+            "name": "duplicates",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_rejected",
+            "op": "define",
+            "kind": "property",
+            "name": "rejected",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_submit_sequence",
+            "op": "define",
+            "kind": "method",
+            "name": "submit_sequence",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "sequence",
+                "type": "number"
+              },
+              {
+                "name": "already_pending",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_1",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<=",
+                  "left": {
+                    "kind": "ref",
+                    "name": "sequence"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "ack"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_2",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "duplicates"
+                      ]
+                    },
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "duplicates"
+                        ]
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "stmt_3",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_4",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "==",
+                  "left": {
+                    "kind": "ref",
+                    "name": "already_pending"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 1
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_5",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "duplicates"
+                      ]
+                    },
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "duplicates"
+                        ]
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "stmt_6",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_7",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "ref",
+                    "name": "sequence"
+                  },
+                  "right": {
+                    "kind": "binary",
+                    "op": "+",
+                    "left": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "ack"
+                      ]
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 120
+                    }
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_8",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "rejected"
+                      ]
+                    },
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "rejected"
+                        ]
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "stmt_9",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_10",
+                "op": "return",
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

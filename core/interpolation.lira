@@ -1,0 +1,11 @@
+module interpolation
+
+define export class InterpolationService
+  define method alpha(sample_tick: number, lower_tick: number, upper_tick: number) -> number
+    if upper_tick <= lower_tick
+      return 0
+    if sample_tick <= lower_tick
+      return 0
+    if sample_tick >= upper_tick
+      return 1
+    return (sample_tick - lower_tick) / (upper_tick - lower_tick)

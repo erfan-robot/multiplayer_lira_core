@@ -1,0 +1,128 @@
+{
+  "version": 2,
+  "ir": {
+    "module": {
+      "id": "mod_movement_state",
+      "op": "module",
+      "name": "movement_state"
+    },
+    "body": [
+      {
+        "id": "decl_MovementStateMachine",
+        "op": "define",
+        "kind": "class",
+        "name": "MovementStateMachine",
+        "modifiers": {
+          "export": true
+        },
+        "extends": null,
+        "implements": [],
+        "members": [
+          {
+            "id": "decl_state",
+            "op": "define",
+            "kind": "property",
+            "name": "state",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_update",
+            "op": "define",
+            "kind": "method",
+            "name": "update",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "moving",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_1",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "==",
+                  "left": {
+                    "kind": "ref",
+                    "name": "moving"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 1
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_2",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "state"
+                      ]
+                    },
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 1
+                    }
+                  },
+                  {
+                    "id": "stmt_3",
+                    "op": "return",
+                    "value": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "state"
+                      ]
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_4",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "state"
+                  ]
+                },
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "stmt_5",
+                "op": "return",
+                "value": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "state"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

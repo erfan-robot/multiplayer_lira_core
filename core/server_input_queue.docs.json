@@ -1,0 +1,8 @@
+{
+  "summary": "Server jitter buffer over validated sequence IDs; payloads are owned by the native adapter.",
+  "methods": {
+    "submit_batch": "Accept at most ten commands, using -1 as the adapter invalid-frame marker. Returns accepted indices in the submitted batch.",
+    "consume": "Return [mode, ack, last_sequence]: 0 warmup, 1 exact, 2 held, 3 neutral. One decision per server tick. Updates counters and pending IDs.",
+    "resume_from_checkpoint": "Reset the queue and hold the checkpoint input until normal consumption begins."
+  }
+}

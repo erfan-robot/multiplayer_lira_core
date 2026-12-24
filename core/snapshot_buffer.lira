@@ -1,0 +1,14 @@
+module snapshot_buffer
+
+define export class SnapshotBuffer
+  define property newest: number = -1
+  define property max_frames: number = 90
+  define method insert_tick(tick: number, duplicate: number) -> number
+    if duplicate == 1
+      return 0
+    if this.newest >= 0
+      if tick < this.newest - this.max_frames * 4
+        return 0
+    if tick > this.newest
+      set this.newest = tick
+    return 1

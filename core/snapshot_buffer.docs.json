@@ -1,0 +1,6 @@
+{
+  "summary": "Snapshot age and duplicate admission rules; no interpolation.",
+  "methods": {
+    "insert_tick": "Snapshot age and duplicate admission rules; no interpolation."
+  }
+}

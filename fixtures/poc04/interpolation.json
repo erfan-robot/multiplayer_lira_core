@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "ir": {
+    "module": {
+      "id": "mod_interpolation",
+      "op": "module",
+      "name": "interpolation"
+    },
+    "body": [
+      {
+        "id": "decl_InterpolationService",
+        "op": "define",
+        "kind": "class",
+        "name": "InterpolationService",
+        "modifiers": {
+          "export": true
+        },
+        "extends": null,
+        "implements": [],
+        "members": [
+          {
+            "id": "decl_alpha",
+            "op": "define",
+            "kind": "method",
+            "name": "alpha",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "sample_tick",
+                "type": "number"
+              },
+              {
+                "name": "lower_tick",
+                "type": "number"
+              },
+              {
+                "name": "upper_tick",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_1",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<=",
+                  "left": {
+                    "kind": "ref",
+                    "name": "upper_tick"
+                  },
+                  "right": {
+                    "kind": "ref",
+                    "name": "lower_tick"
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_2",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_3",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<=",
+                  "left": {
+                    "kind": "ref",
+                    "name": "sample_tick"
+                  },
+                  "right": {
+                    "kind": "ref",
+                    "name": "lower_tick"
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_4",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_5",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">=",
+                  "left": {
+                    "kind": "ref",
+                    "name": "sample_tick"
+                  },
+                  "right": {
+                    "kind": "ref",
+                    "name": "upper_tick"
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_6",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 1
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_7",
+                "op": "return",
+                "value": {
+                  "kind": "binary",
+                  "op": "/",
+                  "left": {
+                    "kind": "binary",
+                    "op": "-",
+                    "left": {
+                      "kind": "ref",
+                      "name": "sample_tick"
+                    },
+                    "right": {
+                      "kind": "ref",
+                      "name": "lower_tick"
+                    }
+                  },
+                  "right": {
+                    "kind": "binary",
+                    "op": "-",
+                    "left": {
+                      "kind": "ref",
+                      "name": "upper_tick"
+                    },
+                    "right": {
+                      "kind": "ref",
+                      "name": "lower_tick"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

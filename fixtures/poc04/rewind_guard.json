@@ -1,0 +1,282 @@
+{
+  "version": 2,
+  "ir": {
+    "module": {
+      "id": "mod_rewind_guard",
+      "op": "module",
+      "name": "rewind_guard"
+    },
+    "body": [
+      {
+        "id": "decl_RewindGuard",
+        "op": "define",
+        "kind": "class",
+        "name": "RewindGuard",
+        "modifiers": {
+          "export": true
+        },
+        "extends": null,
+        "implements": [],
+        "members": [
+          {
+            "id": "decl_can_sample",
+            "op": "define",
+            "kind": "method",
+            "name": "can_sample",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "request_milli",
+                "type": "number"
+              },
+              {
+                "name": "oldest_tick",
+                "type": "number"
+              },
+              {
+                "name": "newest_tick",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_1",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "ref",
+                    "name": "oldest_tick"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 0
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_2",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_3",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "ref",
+                    "name": "newest_tick"
+                  },
+                  "right": {
+                    "kind": "ref",
+                    "name": "oldest_tick"
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_4",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_5",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "ref",
+                    "name": "request_milli"
+                  },
+                  "right": {
+                    "kind": "binary",
+                    "op": "*",
+                    "left": {
+                      "kind": "ref",
+                      "name": "oldest_tick"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 1000
+                    }
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_6",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_7",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "ref",
+                    "name": "request_milli"
+                  },
+                  "right": {
+                    "kind": "binary",
+                    "op": "*",
+                    "left": {
+                      "kind": "ref",
+                      "name": "newest_tick"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 1000
+                    }
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_8",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_9",
+                "op": "return",
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "decl_can_interpolate",
+            "op": "define",
+            "kind": "method",
+            "name": "can_interpolate",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "old_generation",
+                "type": "number"
+              },
+              {
+                "name": "old_teleport",
+                "type": "number"
+              },
+              {
+                "name": "next_generation",
+                "type": "number"
+              },
+              {
+                "name": "next_teleport",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_10",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "!=",
+                  "left": {
+                    "kind": "ref",
+                    "name": "old_generation"
+                  },
+                  "right": {
+                    "kind": "ref",
+                    "name": "next_generation"
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_11",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_12",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "!=",
+                  "left": {
+                    "kind": "ref",
+                    "name": "old_teleport"
+                  },
+                  "right": {
+                    "kind": "ref",
+                    "name": "next_teleport"
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_13",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_14",
+                "op": "return",
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

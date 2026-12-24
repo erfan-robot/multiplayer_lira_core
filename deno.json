@@ -1,0 +1,18 @@
+{
+  "tasks": {
+    "generate": "deno run --allow-read --allow-write=generated tools/generate.ts",
+    "test:compiler": "deno test --allow-read tests/compiler_test.ts tests/layout_test.ts",
+    "test": "deno test --allow-read tests/conformance_test.ts tests/history_test.ts tests/replay_adapter_test.ts tests/network_lab_test.ts tests/babylon_lab_test.ts",
+    "test:godot": "godot --headless --path . --script tests/conformance.gd",
+    "verify": "deno run --allow-read --allow-write=generated --allow-run --allow-env=GODOT_EXE tools/verify.ts",
+    "report": "deno run --allow-read --allow-write=generated tools/report.ts",
+    "configure:godot": "deno run --allow-read --allow-run --allow-write=portable.local.json tools/configure-godot.ts",
+    "deploy:godot": "deno run --allow-read --allow-write=games/kristallrennen/mimico/portable/generated tools/deploy-godot.ts",
+    "test:game": "deno run --allow-read --allow-write=generated --allow-run --allow-env=GODOT_EXE tools/verify.ts --game-only",
+    "babylon:setup": "cd games/babylon && deno install",
+    "babylon:dev": "cd games/babylon && deno task dev",
+    "babylon:build": "cd games/babylon && deno task build",
+    "babylon:test": "cd games/babylon && deno task test:native",
+    "babylon:verify": "cd games/babylon && deno task verify"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "modules": [
+    {
+      "name": "input_history",
+      "class": "InputHistoryManager",
+      "pattern": "Manager",
+      "source": "core/input_history.lira",
+      "docs": "core/docs.json",
+      "numberMode": "int",
+      "package": "regression",
+      "area": "input"
+    },
+    {
+      "name": "input_queue",
+      "class": "InputQueue",
+      "pattern": "Manager",
+      "source": "core/input_queue.lira",
+      "docs": "core/input_queue.docs.json",
+      "numberMode": "int",
+      "package": "regression",
+      "area": "input"
+    },
+    {
+      "name": "reconciliation",
+      "class": "ReconciliationService",
+      "pattern": "Service",
+      "source": "core/reconciliation.lira",
+      "docs": "core/reconciliation.docs.json",
+      "numberMode": "int",
+      "package": "regression",
+      "area": "prediction"
+    },
+    {
+      "name": "snapshot_buffer",
+      "class": "SnapshotBuffer",
+      "pattern": "Manager",
+      "source": "core/snapshot_buffer.lira",
+      "docs": "core/snapshot_buffer.docs.json",
+      "numberMode": "int",
+      "package": "regression",
+      "area": "snapshots"
+    },
+    {
+      "name": "inventory",
+      "class": "InventoryEntity",
+      "pattern": "Entity",
+      "source": "core/inventory.lira",
+      "docs": "core/inventory.docs.json",
+      "numberMode": "int",
+      "package": "examples",
+      "area": "inventory"
+    },
+    {
+      "name": "player",
+      "class": "PlayerEntity",
+      "pattern": "Entity",
+      "source": "core/player.lira",
+      "docs": "core/player.docs.json",
+      "numberMode": "int",
+      "package": "examples",
+      "area": "entities"
+    },
+    {
+      "name": "movement_state",
+      "class": "MovementStateMachine",
+      "pattern": "StateMachine",
+      "source": "core/movement_state.lira",
+      "docs": "core/movement_state.docs.json",
+      "numberMode": "int",
+      "package": "examples",
+      "area": "state_machine"
+    },
+    {
+      "name": "replay_coordinator",
+      "class": "ReplayCoordinator",
+      "pattern": "Manager",
+      "source": "core/replay_coordinator.lira",
+      "docs": "core/replay_coordinator.docs.json",
+      "numberMode": "int",
+      "package": "mimico",
+      "area": "prediction"
+    },
+    {
+      "name": "snapshot_timeline",
+      "class": "SnapshotTimeline",
+      "pattern": "Manager",
+      "source": "core/snapshot_timeline.lira",
+      "docs": "core/snapshot_timeline.docs.json",
+      "numberMode": "int",
+      "package": "mimico",
+      "area": "snapshots"
+    },
+    {
+      "name": "rewind_guard",
+      "class": "RewindGuard",
+      "pattern": "Service",
+      "source": "core/rewind_guard.lira",
+      "docs": "core/rewind_guard.docs.json",
+      "numberMode": "int",
+      "package": "mimico",
+      "area": "lag_compensation"
+    },
+    {
+      "name": "interpolation",
+      "class": "InterpolationService",
+      "pattern": "Service",
+      "source": "core/interpolation.lira",
+      "docs": "core/interpolation.docs.json",
+      "numberMode": "float",
+      "package": "mimico",
+      "area": "snapshots"
+    },
+    {
+      "name": "server_input_queue",
+      "class": "ServerInputQueue",
+      "pattern": "Manager",
+      "source": "core/server_input_queue.lira",
+      "docs": "core/server_input_queue.docs.json",
+      "numberMode": "int",
+      "package": "mimico",
+      "area": "input"
+    },
+    {
+      "name": "client_history",
+      "class": "ClientInputHistory",
+      "pattern": "Manager",
+      "source": "core/client_history.lira",
+      "docs": "core/client_history.docs.json",
+      "numberMode": "int",
+      "package": "mimico",
+      "area": "input"
+    },
+    {
+      "name": "rewind_plan",
+      "class": "RewindPlanner",
+      "pattern": "Service",
+      "source": "core/rewind_plan.lira",
+      "docs": "core/rewind_plan.docs.json",
+      "numberMode": "int",
+      "package": "mimico",
+      "area": "lag_compensation"
+    },
+    {
+      "name": "snapshot_clock",
+      "class": "AdaptiveSnapshotClock",
+      "pattern": "Manager",
+      "source": "core/snapshot_clock.lira",
+      "docs": "core/snapshot_clock.docs.json",
+      "numberMode": "float",
+      "package": "mimico",
+      "area": "snapshots"
+    }
+  ],
+  "godotExecutable": "godot",
+  "verifiedLiraRevision": "b8df6297eb115b1b4c793c6dcc58b2c96d9f6c59",
+  "layoutVersion": 1
+}

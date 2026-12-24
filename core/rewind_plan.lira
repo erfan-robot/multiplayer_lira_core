@@ -1,0 +1,26 @@
+module rewind_plan
+
+define export class RewindPlanner
+  define method sample_ticks(ticks: list[number], request_milli: number) -> list[number]
+    define variable result: list[number] = list()
+    if ticks.length == 0
+      return result
+    if request_milli < 0
+      return result
+    define variable i: number = 0
+    define variable previous: number = -1
+    while i < ticks.length
+      define variable tick: number = ticks[i]
+      if tick * 1000 == request_milli
+        call append(result, tick)
+        call append(result, tick)
+        return result
+      if tick * 1000 > request_milli
+        if previous >= 0
+          if tick == previous + 1
+            call append(result, previous)
+            call append(result, tick)
+        return result
+      assign previous = tick
+      assign i = i + 1
+    return result

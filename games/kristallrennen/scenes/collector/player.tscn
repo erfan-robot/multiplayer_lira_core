@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mimico/player/player_controller/player_controller.gd" id="pc"]
+[ext_resource type="Script" path="res://mimico/common/input_manager/input_manager.gd" id="input"]
+[ext_resource type="Script" path="res://mimico/systems/prediction/mimico_replay_driver.gd" id="driver"]
+
+[ext_resource type="Script" path="res://game/player/player_model.gd" id="model"]
+[ext_resource type="Script" path="res://game/player/player_state.gd" id="state"]
+
+[sub_resource type="Resource" id="race_model"]
+script = ExtResource("model")
+
+[sub_resource type="Resource" id="race_state"]
+resource_local_to_scene = true
+script = ExtResource("state")
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+
+[sub_resource type="CapsuleMesh" id="mesh"]
+
+[node name="Player" type="Node3D" node_paths=PackedStringArray("player_contact", "player_body", "prediction_body", "player_actor", "input_manager", "replay_driver")]
+script = ExtResource("pc")
+player_body = NodePath("Body")
+player_contact = NodePath("Body/PlayerContact")
+prediction_body = NodePath("PredictionBody")
+player_actor = NodePath("Actor")
+input_manager = NodePath("Input")
+replay_driver = NodePath("ReplayDriver")
+
+[node name="Body" type="CharacterBody3D" parent="."]
+collision_layer = 2
+collision_mask = 33
+platform_floor_layers = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1, 0)
+shape = SubResource("shape")
+
+[node name="PredictionBody" type="CharacterBody3D" parent="."]
+collision_layer = 0
+collision_mask = 33
+platform_floor_layers = 1
+
+[node name="Shape" type="CollisionShape3D" parent="PredictionBody"]
+position = Vector3(0, 1, 0)
+shape = SubResource("shape")
+
+[node name="PlayerContact" type="StaticBody3D" parent="Body"]
+collision_layer = 32
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body/PlayerContact"]
+shape = SubResource("shape")
+position = Vector3(0, 1, 0)
+
+[node name="Actor" type="Node3D" parent="."]
+
+[node name="Avatar" type="MeshInstance3D" parent="Actor"]
+position = Vector3(0, 1, 0)
+mesh = SubResource("mesh")
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("input")
+use_tick_batch_transport = true
+has_input_process = true
+
+[node name="ReplayDriver" type="Node" parent="."]
+script = ExtResource("driver")
+use_replay_model = true
+model = SubResource("race_model")
+state = SubResource("race_state")

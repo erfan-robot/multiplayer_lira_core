@@ -1,0 +1,7 @@
+{
+  "summary": "Sorted bounded snapshot tick index; native payload stores prune to the retained ticks.",
+  "methods": {
+    "insert_tick": "Insert a unique nonnegative tick in sorted order and retain at most capacity entries (minimum two).",
+    "bracket": "Find the lower/upper ticks around a render time in thousandths of one tick. Clamp to available endpoints."
+  }
+}

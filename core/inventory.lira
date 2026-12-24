@@ -1,0 +1,19 @@
+module inventory
+
+define export class InventoryEntity
+  define property quantity: number = 0
+  define property capacity: number = 10
+  define method add(amount: number) -> number
+    if amount <= 0
+      return 0
+    if this.quantity + amount > this.capacity
+      return 0
+    set this.quantity = this.quantity + amount
+    return 1
+  define method remove(amount: number) -> number
+    if amount <= 0
+      return 0
+    if amount > this.quantity
+      return 0
+    set this.quantity = this.quantity - amount
+    return 1

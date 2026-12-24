@@ -1,0 +1,10 @@
+module movement_state
+
+define export class MovementStateMachine
+  define property state: number = 0
+  define method update(moving: number) -> number
+    if moving == 1
+      set this.state = 1
+      return this.state
+    set this.state = 0
+    return this.state

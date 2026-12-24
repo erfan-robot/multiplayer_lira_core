@@ -1,0 +1,2084 @@
+{
+  "version": 2,
+  "ir": {
+    "module": {
+      "id": "mod_server_input_queue",
+      "op": "module",
+      "name": "server_input_queue"
+    },
+    "body": [
+      {
+        "id": "decl_ServerInputQueue",
+        "op": "define",
+        "kind": "class",
+        "name": "ServerInputQueue",
+        "modifiers": {
+          "export": true
+        },
+        "extends": null,
+        "implements": [],
+        "members": [
+          {
+            "id": "decl_ack",
+            "op": "define",
+            "kind": "property",
+            "name": "ack",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_pending",
+            "op": "define",
+            "kind": "property",
+            "name": "pending",
+            "modifiers": {},
+            "type": {
+              "kind": "list",
+              "element": "number"
+            },
+            "init": {
+              "kind": "list",
+              "elements": []
+            }
+          },
+          {
+            "id": "decl_missing",
+            "op": "define",
+            "kind": "property",
+            "name": "missing",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_rejected",
+            "op": "define",
+            "kind": "property",
+            "name": "rejected",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_duplicates",
+            "op": "define",
+            "kind": "property",
+            "name": "duplicates",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_skipped",
+            "op": "define",
+            "kind": "property",
+            "name": "skipped",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_startup_ticks",
+            "op": "define",
+            "kind": "property",
+            "name": "startup_ticks",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 2
+            }
+          },
+          {
+            "id": "decl_hold_ticks",
+            "op": "define",
+            "kind": "property",
+            "name": "hold_ticks",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 6
+            }
+          },
+          {
+            "id": "decl_max_backlog",
+            "op": "define",
+            "kind": "property",
+            "name": "max_backlog",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 12
+            }
+          },
+          {
+            "id": "decl_latest",
+            "op": "define",
+            "kind": "property",
+            "name": "latest",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_started",
+            "op": "define",
+            "kind": "property",
+            "name": "started",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_warmup",
+            "op": "define",
+            "kind": "property",
+            "name": "warmup",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_starved",
+            "op": "define",
+            "kind": "property",
+            "name": "starved",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_last_sequence",
+            "op": "define",
+            "kind": "property",
+            "name": "last_sequence",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_submit_batch",
+            "op": "define",
+            "kind": "method",
+            "name": "submit_batch",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "sequences",
+                "type": {
+                  "kind": "list",
+                  "element": "number"
+                }
+              }
+            ],
+            "returns": {
+              "kind": "list",
+              "element": "number"
+            },
+            "body": [
+              {
+                "id": "decl_accepted",
+                "op": "define",
+                "kind": "variable",
+                "name": "accepted",
+                "modifiers": {},
+                "type": {
+                  "kind": "list",
+                  "element": "number"
+                },
+                "init": {
+                  "kind": "list",
+                  "elements": []
+                }
+              },
+              {
+                "id": "stmt_1",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "member",
+                    "parts": [
+                      "sequences",
+                      "length"
+                    ]
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 10
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_2",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "rejected"
+                      ]
+                    },
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "rejected"
+                        ]
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "stmt_3",
+                    "op": "return",
+                    "value": {
+                      "kind": "ref",
+                      "name": "accepted"
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "decl_i",
+                "op": "define",
+                "kind": "variable",
+                "name": "i",
+                "modifiers": {},
+                "type": "number",
+                "init": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "stmt_4",
+                "op": "while",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "ref",
+                    "name": "i"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "sequences",
+                      "length"
+                    ]
+                  }
+                },
+                "body": [
+                  {
+                    "id": "decl_sequence",
+                    "op": "define",
+                    "kind": "variable",
+                    "name": "sequence",
+                    "modifiers": {},
+                    "type": "number",
+                    "init": {
+                      "kind": "index",
+                      "target": {
+                        "kind": "ref",
+                        "name": "sequences"
+                      },
+                      "index": {
+                        "kind": "ref",
+                        "name": "i"
+                      }
+                    }
+                  },
+                  {
+                    "id": "stmt_5",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": "<",
+                      "left": {
+                        "kind": "ref",
+                        "name": "sequence"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 0
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_6",
+                        "op": "set",
+                        "target": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "rejected"
+                          ]
+                        },
+                        "value": {
+                          "kind": "binary",
+                          "op": "+",
+                          "left": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "rejected"
+                            ]
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 1
+                          }
+                        }
+                      }
+                    ],
+                    "else": [
+                      {
+                        "id": "stmt_7",
+                        "op": "if",
+                        "condition": {
+                          "kind": "binary",
+                          "op": ">",
+                          "left": {
+                            "kind": "ref",
+                            "name": "sequence"
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 2147483647
+                          }
+                        },
+                        "then": [
+                          {
+                            "id": "stmt_8",
+                            "op": "set",
+                            "target": {
+                              "kind": "member",
+                              "parts": [
+                                "this",
+                                "rejected"
+                              ]
+                            },
+                            "value": {
+                              "kind": "binary",
+                              "op": "+",
+                              "left": {
+                                "kind": "member",
+                                "parts": [
+                                  "this",
+                                  "rejected"
+                                ]
+                              },
+                              "right": {
+                                "kind": "literal",
+                                "type": "number",
+                                "value": 1
+                              }
+                            }
+                          }
+                        ],
+                        "else": [
+                          {
+                            "id": "stmt_9",
+                            "op": "if",
+                            "condition": {
+                              "kind": "binary",
+                              "op": "<=",
+                              "left": {
+                                "kind": "ref",
+                                "name": "sequence"
+                              },
+                              "right": {
+                                "kind": "member",
+                                "parts": [
+                                  "this",
+                                  "ack"
+                                ]
+                              }
+                            },
+                            "then": [
+                              {
+                                "id": "stmt_10",
+                                "op": "set",
+                                "target": {
+                                  "kind": "member",
+                                  "parts": [
+                                    "this",
+                                    "duplicates"
+                                  ]
+                                },
+                                "value": {
+                                  "kind": "binary",
+                                  "op": "+",
+                                  "left": {
+                                    "kind": "member",
+                                    "parts": [
+                                      "this",
+                                      "duplicates"
+                                    ]
+                                  },
+                                  "right": {
+                                    "kind": "literal",
+                                    "type": "number",
+                                    "value": 1
+                                  }
+                                }
+                              }
+                            ],
+                            "else": [
+                              {
+                                "id": "stmt_11",
+                                "op": "if",
+                                "condition": {
+                                  "kind": "call",
+                                  "callee": {
+                                    "kind": "member",
+                                    "parts": [
+                                      "this",
+                                      "pending",
+                                      "includes"
+                                    ]
+                                  },
+                                  "args": [
+                                    {
+                                      "kind": "ref",
+                                      "name": "sequence"
+                                    }
+                                  ]
+                                },
+                                "then": [
+                                  {
+                                    "id": "stmt_12",
+                                    "op": "set",
+                                    "target": {
+                                      "kind": "member",
+                                      "parts": [
+                                        "this",
+                                        "duplicates"
+                                      ]
+                                    },
+                                    "value": {
+                                      "kind": "binary",
+                                      "op": "+",
+                                      "left": {
+                                        "kind": "member",
+                                        "parts": [
+                                          "this",
+                                          "duplicates"
+                                        ]
+                                      },
+                                      "right": {
+                                        "kind": "literal",
+                                        "type": "number",
+                                        "value": 1
+                                      }
+                                    }
+                                  }
+                                ],
+                                "else": [
+                                  {
+                                    "id": "stmt_13",
+                                    "op": "if",
+                                    "condition": {
+                                      "kind": "binary",
+                                      "op": ">",
+                                      "left": {
+                                        "kind": "ref",
+                                        "name": "sequence"
+                                      },
+                                      "right": {
+                                        "kind": "binary",
+                                        "op": "+",
+                                        "left": {
+                                          "kind": "member",
+                                          "parts": [
+                                            "this",
+                                            "ack"
+                                          ]
+                                        },
+                                        "right": {
+                                          "kind": "literal",
+                                          "type": "number",
+                                          "value": 120
+                                        }
+                                      }
+                                    },
+                                    "then": [
+                                      {
+                                        "id": "stmt_14",
+                                        "op": "set",
+                                        "target": {
+                                          "kind": "member",
+                                          "parts": [
+                                            "this",
+                                            "rejected"
+                                          ]
+                                        },
+                                        "value": {
+                                          "kind": "binary",
+                                          "op": "+",
+                                          "left": {
+                                            "kind": "member",
+                                            "parts": [
+                                              "this",
+                                              "rejected"
+                                            ]
+                                          },
+                                          "right": {
+                                            "kind": "literal",
+                                            "type": "number",
+                                            "value": 1
+                                          }
+                                        }
+                                      }
+                                    ],
+                                    "else": [
+                                      {
+                                        "id": "stmt_15",
+                                        "op": "call",
+                                        "callee": {
+                                          "kind": "ref",
+                                          "name": "append"
+                                        },
+                                        "args": [
+                                          {
+                                            "kind": "member",
+                                            "parts": [
+                                              "this",
+                                              "pending"
+                                            ]
+                                          },
+                                          {
+                                            "kind": "ref",
+                                            "name": "sequence"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "stmt_16",
+                                        "op": "call",
+                                        "callee": {
+                                          "kind": "ref",
+                                          "name": "append"
+                                        },
+                                        "args": [
+                                          {
+                                            "kind": "ref",
+                                            "name": "accepted"
+                                          },
+                                          {
+                                            "kind": "ref",
+                                            "name": "i"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "stmt_17",
+                                        "op": "if",
+                                        "condition": {
+                                          "kind": "binary",
+                                          "op": ">",
+                                          "left": {
+                                            "kind": "ref",
+                                            "name": "sequence"
+                                          },
+                                          "right": {
+                                            "kind": "member",
+                                            "parts": [
+                                              "this",
+                                              "latest"
+                                            ]
+                                          }
+                                        },
+                                        "then": [
+                                          {
+                                            "id": "stmt_18",
+                                            "op": "set",
+                                            "target": {
+                                              "kind": "member",
+                                              "parts": [
+                                                "this",
+                                                "latest"
+                                              ]
+                                            },
+                                            "value": {
+                                              "kind": "ref",
+                                              "name": "sequence"
+                                            }
+                                          }
+                                        ],
+                                        "else": null
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "stmt_19",
+                    "op": "assign",
+                    "name": "i",
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "ref",
+                        "name": "i"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "stmt_20",
+                "op": "return",
+                "value": {
+                  "kind": "ref",
+                  "name": "accepted"
+                }
+              }
+            ]
+          },
+          {
+            "id": "decl_consume",
+            "op": "define",
+            "kind": "method",
+            "name": "consume",
+            "modifiers": {},
+            "params": [],
+            "returns": {
+              "kind": "list",
+              "element": "number"
+            },
+            "body": [
+              {
+                "id": "decl_decision",
+                "op": "define",
+                "kind": "variable",
+                "name": "decision",
+                "modifiers": {},
+                "type": {
+                  "kind": "list",
+                  "element": "number"
+                },
+                "init": {
+                  "kind": "list",
+                  "elements": []
+                }
+              },
+              {
+                "id": "stmt_21",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "==",
+                  "left": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "started"
+                    ]
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 0
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_22",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": "==",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "pending",
+                          "length"
+                        ]
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 0
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_23",
+                        "op": "call",
+                        "callee": {
+                          "kind": "ref",
+                          "name": "append"
+                        },
+                        "args": [
+                          {
+                            "kind": "ref",
+                            "name": "decision"
+                          },
+                          {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "id": "stmt_24",
+                        "op": "call",
+                        "callee": {
+                          "kind": "ref",
+                          "name": "append"
+                        },
+                        "args": [
+                          {
+                            "kind": "ref",
+                            "name": "decision"
+                          },
+                          {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "ack"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "stmt_25",
+                        "op": "call",
+                        "callee": {
+                          "kind": "ref",
+                          "name": "append"
+                        },
+                        "args": [
+                          {
+                            "kind": "ref",
+                            "name": "decision"
+                          },
+                          {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "last_sequence"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "stmt_26",
+                        "op": "return",
+                        "value": {
+                          "kind": "ref",
+                          "name": "decision"
+                        }
+                      }
+                    ],
+                    "else": null
+                  },
+                  {
+                    "id": "stmt_27",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": "<",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "warmup"
+                        ]
+                      },
+                      "right": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "startup_ticks"
+                        ]
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_28",
+                        "op": "set",
+                        "target": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "warmup"
+                          ]
+                        },
+                        "value": {
+                          "kind": "binary",
+                          "op": "+",
+                          "left": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "warmup"
+                            ]
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 1
+                          }
+                        }
+                      },
+                      {
+                        "id": "stmt_29",
+                        "op": "call",
+                        "callee": {
+                          "kind": "ref",
+                          "name": "append"
+                        },
+                        "args": [
+                          {
+                            "kind": "ref",
+                            "name": "decision"
+                          },
+                          {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "id": "stmt_30",
+                        "op": "call",
+                        "callee": {
+                          "kind": "ref",
+                          "name": "append"
+                        },
+                        "args": [
+                          {
+                            "kind": "ref",
+                            "name": "decision"
+                          },
+                          {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "ack"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "stmt_31",
+                        "op": "call",
+                        "callee": {
+                          "kind": "ref",
+                          "name": "append"
+                        },
+                        "args": [
+                          {
+                            "kind": "ref",
+                            "name": "decision"
+                          },
+                          {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "last_sequence"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "stmt_32",
+                        "op": "return",
+                        "value": {
+                          "kind": "ref",
+                          "name": "decision"
+                        }
+                      }
+                    ],
+                    "else": null
+                  },
+                  {
+                    "id": "stmt_33",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "started"
+                      ]
+                    },
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 1
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_34",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "binary",
+                    "op": "-",
+                    "left": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "latest"
+                      ]
+                    },
+                    "right": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "ack"
+                      ]
+                    }
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "max_backlog"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_35",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": ">",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "pending",
+                          "length"
+                        ]
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 0
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "decl_threshold",
+                        "op": "define",
+                        "kind": "variable",
+                        "name": "threshold",
+                        "modifiers": {},
+                        "type": "number",
+                        "init": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "startup_ticks"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "stmt_36",
+                        "op": "if",
+                        "condition": {
+                          "kind": "binary",
+                          "op": "<",
+                          "left": {
+                            "kind": "ref",
+                            "name": "threshold"
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 1
+                          }
+                        },
+                        "then": [
+                          {
+                            "id": "stmt_37",
+                            "op": "assign",
+                            "name": "threshold",
+                            "value": {
+                              "kind": "literal",
+                              "type": "number",
+                              "value": 1
+                            }
+                          }
+                        ],
+                        "else": null
+                      },
+                      {
+                        "id": "decl_cutoff",
+                        "op": "define",
+                        "kind": "variable",
+                        "name": "cutoff",
+                        "modifiers": {},
+                        "type": "number",
+                        "init": {
+                          "kind": "binary",
+                          "op": "-",
+                          "left": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "latest"
+                            ]
+                          },
+                          "right": {
+                            "kind": "ref",
+                            "name": "threshold"
+                          }
+                        }
+                      },
+                      {
+                        "id": "decl_selected",
+                        "op": "define",
+                        "kind": "variable",
+                        "name": "selected",
+                        "modifiers": {},
+                        "type": "number",
+                        "init": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "latest"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "decl_i",
+                        "op": "define",
+                        "kind": "variable",
+                        "name": "i",
+                        "modifiers": {},
+                        "type": "number",
+                        "init": {
+                          "kind": "literal",
+                          "type": "number",
+                          "value": 0
+                        }
+                      },
+                      {
+                        "id": "stmt_38",
+                        "op": "while",
+                        "condition": {
+                          "kind": "binary",
+                          "op": "<",
+                          "left": {
+                            "kind": "ref",
+                            "name": "i"
+                          },
+                          "right": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "pending",
+                              "length"
+                            ]
+                          }
+                        },
+                        "body": [
+                          {
+                            "id": "decl_candidate",
+                            "op": "define",
+                            "kind": "variable",
+                            "name": "candidate",
+                            "modifiers": {},
+                            "type": "number",
+                            "init": {
+                              "kind": "index",
+                              "target": {
+                                "kind": "member",
+                                "parts": [
+                                  "this",
+                                  "pending"
+                                ]
+                              },
+                              "index": {
+                                "kind": "ref",
+                                "name": "i"
+                              }
+                            }
+                          },
+                          {
+                            "id": "stmt_39",
+                            "op": "if",
+                            "condition": {
+                              "kind": "binary",
+                              "op": ">=",
+                              "left": {
+                                "kind": "ref",
+                                "name": "candidate"
+                              },
+                              "right": {
+                                "kind": "ref",
+                                "name": "cutoff"
+                              }
+                            },
+                            "then": [
+                              {
+                                "id": "stmt_40",
+                                "op": "if",
+                                "condition": {
+                                  "kind": "binary",
+                                  "op": "<",
+                                  "left": {
+                                    "kind": "ref",
+                                    "name": "candidate"
+                                  },
+                                  "right": {
+                                    "kind": "ref",
+                                    "name": "selected"
+                                  }
+                                },
+                                "then": [
+                                  {
+                                    "id": "stmt_41",
+                                    "op": "assign",
+                                    "name": "selected",
+                                    "value": {
+                                      "kind": "ref",
+                                      "name": "candidate"
+                                    }
+                                  }
+                                ],
+                                "else": null
+                              }
+                            ],
+                            "else": null
+                          },
+                          {
+                            "id": "stmt_42",
+                            "op": "assign",
+                            "name": "i",
+                            "value": {
+                              "kind": "binary",
+                              "op": "+",
+                              "left": {
+                                "kind": "ref",
+                                "name": "i"
+                              },
+                              "right": {
+                                "kind": "literal",
+                                "type": "number",
+                                "value": 1
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "stmt_43",
+                        "op": "set",
+                        "target": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "skipped"
+                          ]
+                        },
+                        "value": {
+                          "kind": "binary",
+                          "op": "-",
+                          "left": {
+                            "kind": "binary",
+                            "op": "-",
+                            "left": {
+                              "kind": "binary",
+                              "op": "+",
+                              "left": {
+                                "kind": "member",
+                                "parts": [
+                                  "this",
+                                  "skipped"
+                                ]
+                              },
+                              "right": {
+                                "kind": "ref",
+                                "name": "selected"
+                              }
+                            },
+                            "right": {
+                              "kind": "member",
+                              "parts": [
+                                "this",
+                                "ack"
+                              ]
+                            }
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 1
+                          }
+                        }
+                      },
+                      {
+                        "id": "stmt_44",
+                        "op": "set",
+                        "target": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "ack"
+                          ]
+                        },
+                        "value": {
+                          "kind": "binary",
+                          "op": "-",
+                          "left": {
+                            "kind": "ref",
+                            "name": "selected"
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 1
+                          }
+                        }
+                      }
+                    ],
+                    "else": null
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "decl_next_sequence",
+                "op": "define",
+                "kind": "variable",
+                "name": "next_sequence",
+                "modifiers": {},
+                "type": "number",
+                "init": {
+                  "kind": "binary",
+                  "op": "+",
+                  "left": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "ack"
+                    ]
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 1
+                  }
+                }
+              },
+              {
+                "id": "decl_exact",
+                "op": "define",
+                "kind": "variable",
+                "name": "exact",
+                "modifiers": {},
+                "type": "number",
+                "init": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "stmt_45",
+                "op": "if",
+                "condition": {
+                  "kind": "call",
+                  "callee": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "pending",
+                      "includes"
+                    ]
+                  },
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "next_sequence"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "id": "stmt_46",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "last_sequence"
+                      ]
+                    },
+                    "value": {
+                      "kind": "ref",
+                      "name": "next_sequence"
+                    }
+                  },
+                  {
+                    "id": "stmt_47",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "ack"
+                      ]
+                    },
+                    "value": {
+                      "kind": "ref",
+                      "name": "next_sequence"
+                    }
+                  },
+                  {
+                    "id": "stmt_48",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "starved"
+                      ]
+                    },
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "id": "stmt_49",
+                    "op": "assign",
+                    "name": "exact",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 1
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "id": "stmt_50",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "missing"
+                      ]
+                    },
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "missing"
+                        ]
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "stmt_51",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "starved"
+                      ]
+                    },
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "starved"
+                        ]
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "stmt_52",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": ">",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "pending",
+                          "length"
+                        ]
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 0
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_53",
+                        "op": "set",
+                        "target": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "ack"
+                          ]
+                        },
+                        "value": {
+                          "kind": "ref",
+                          "name": "next_sequence"
+                        }
+                      }
+                    ],
+                    "else": [
+                      {
+                        "id": "stmt_54",
+                        "op": "if",
+                        "condition": {
+                          "kind": "binary",
+                          "op": "<=",
+                          "left": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "starved"
+                            ]
+                          },
+                          "right": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "hold_ticks"
+                            ]
+                          }
+                        },
+                        "then": [
+                          {
+                            "id": "stmt_55",
+                            "op": "set",
+                            "target": {
+                              "kind": "member",
+                              "parts": [
+                                "this",
+                                "ack"
+                              ]
+                            },
+                            "value": {
+                              "kind": "ref",
+                              "name": "next_sequence"
+                            }
+                          }
+                        ],
+                        "else": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "decl_retained",
+                "op": "define",
+                "kind": "variable",
+                "name": "retained",
+                "modifiers": {},
+                "type": {
+                  "kind": "list",
+                  "element": "number"
+                },
+                "init": {
+                  "kind": "list",
+                  "elements": []
+                }
+              },
+              {
+                "id": "decl_j",
+                "op": "define",
+                "kind": "variable",
+                "name": "j",
+                "modifiers": {},
+                "type": "number",
+                "init": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "stmt_56",
+                "op": "while",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "ref",
+                    "name": "j"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "pending",
+                      "length"
+                    ]
+                  }
+                },
+                "body": [
+                  {
+                    "id": "stmt_57",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": ">",
+                      "left": {
+                        "kind": "index",
+                        "target": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "pending"
+                          ]
+                        },
+                        "index": {
+                          "kind": "ref",
+                          "name": "j"
+                        }
+                      },
+                      "right": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "ack"
+                        ]
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_58",
+                        "op": "call",
+                        "callee": {
+                          "kind": "ref",
+                          "name": "append"
+                        },
+                        "args": [
+                          {
+                            "kind": "ref",
+                            "name": "retained"
+                          },
+                          {
+                            "kind": "index",
+                            "target": {
+                              "kind": "member",
+                              "parts": [
+                                "this",
+                                "pending"
+                              ]
+                            },
+                            "index": {
+                              "kind": "ref",
+                              "name": "j"
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "else": null
+                  },
+                  {
+                    "id": "stmt_59",
+                    "op": "assign",
+                    "name": "j",
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "ref",
+                        "name": "j"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "stmt_60",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "pending"
+                  ]
+                },
+                "value": {
+                  "kind": "ref",
+                  "name": "retained"
+                }
+              },
+              {
+                "id": "stmt_61",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "==",
+                  "left": {
+                    "kind": "ref",
+                    "name": "exact"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 1
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_62",
+                    "op": "call",
+                    "callee": {
+                      "kind": "ref",
+                      "name": "append"
+                    },
+                    "args": [
+                      {
+                        "kind": "ref",
+                        "name": "decision"
+                      },
+                      {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 1
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "id": "stmt_63",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": "<=",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "starved"
+                        ]
+                      },
+                      "right": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "hold_ticks"
+                        ]
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_64",
+                        "op": "call",
+                        "callee": {
+                          "kind": "ref",
+                          "name": "append"
+                        },
+                        "args": [
+                          {
+                            "kind": "ref",
+                            "name": "decision"
+                          },
+                          {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 2
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "id": "stmt_65",
+                        "op": "call",
+                        "callee": {
+                          "kind": "ref",
+                          "name": "append"
+                        },
+                        "args": [
+                          {
+                            "kind": "ref",
+                            "name": "decision"
+                          },
+                          {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 3
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "stmt_66",
+                "op": "call",
+                "callee": {
+                  "kind": "ref",
+                  "name": "append"
+                },
+                "args": [
+                  {
+                    "kind": "ref",
+                    "name": "decision"
+                  },
+                  {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "ack"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "stmt_67",
+                "op": "call",
+                "callee": {
+                  "kind": "ref",
+                  "name": "append"
+                },
+                "args": [
+                  {
+                    "kind": "ref",
+                    "name": "decision"
+                  },
+                  {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "last_sequence"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "stmt_68",
+                "op": "return",
+                "value": {
+                  "kind": "ref",
+                  "name": "decision"
+                }
+              }
+            ]
+          },
+          {
+            "id": "decl_resume_from_checkpoint",
+            "op": "define",
+            "kind": "method",
+            "name": "resume_from_checkpoint",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "sequence",
+                "type": "number"
+              }
+            ],
+            "body": [
+              {
+                "id": "stmt_69",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "ack"
+                  ]
+                },
+                "value": {
+                  "kind": "ref",
+                  "name": "sequence"
+                }
+              },
+              {
+                "id": "stmt_70",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "last_sequence"
+                  ]
+                },
+                "value": {
+                  "kind": "ref",
+                  "name": "sequence"
+                }
+              },
+              {
+                "id": "stmt_71",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "latest"
+                  ]
+                },
+                "value": {
+                  "kind": "ref",
+                  "name": "sequence"
+                }
+              },
+              {
+                "id": "stmt_72",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "started"
+                  ]
+                },
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "stmt_73",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "warmup"
+                  ]
+                },
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "stmt_74",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "starved"
+                  ]
+                },
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "stmt_75",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "missing"
+                  ]
+                },
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "stmt_76",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "rejected"
+                  ]
+                },
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "stmt_77",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "duplicates"
+                  ]
+                },
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "stmt_78",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "skipped"
+                  ]
+                },
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 0
+                }
+              },
+              {
+                "id": "decl_empty",
+                "op": "define",
+                "kind": "variable",
+                "name": "empty",
+                "modifiers": {},
+                "type": {
+                  "kind": "list",
+                  "element": "number"
+                },
+                "init": {
+                  "kind": "list",
+                  "elements": []
+                }
+              },
+              {
+                "id": "stmt_79",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "pending"
+                  ]
+                },
+                "value": {
+                  "kind": "ref",
+                  "name": "empty"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

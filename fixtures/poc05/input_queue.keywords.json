@@ -1,0 +1,7 @@
+[
+  {
+    "name": "input_queue.keywords.json",
+    "target": "keywords",
+    "code": "{\n  \"keywords\": [\n    \"decl.class\",\n    \"decl.method\",\n    \"decl.property\",\n    \"expr.binary.+\",\n    \"expr.binary.<=\",\n    \"expr.binary.==\",\n    \"expr.binary.>\",\n    \"expr.literal.number\",\n    \"expr.member\",\n    \"expr.ref\",\n    \"mod.export\",\n    \"stmt.if\",\n    \"stmt.return\",\n    \"stmt.set\",\n    \"type.number\"\n  ],\n  \"targets\": {\n    \"ts\": [],\n    \"py\": [],\n    \"lira\": []\n  }\n}"
+  }
+]

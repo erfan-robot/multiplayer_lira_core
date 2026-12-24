@@ -1,0 +1,1281 @@
+{
+  "version": 1,
+  "ir": {
+    "module": {
+      "id": "mod_snapshot_clock",
+      "op": "module",
+      "name": "snapshot_clock"
+    },
+    "body": [
+      {
+        "id": "decl_AdaptiveSnapshotClock",
+        "op": "define",
+        "kind": "class",
+        "name": "AdaptiveSnapshotClock",
+        "modifiers": {
+          "export": true
+        },
+        "extends": null,
+        "implements": [],
+        "members": [
+          {
+            "id": "decl_newest",
+            "op": "define",
+            "kind": "property",
+            "name": "newest",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": -1
+            }
+          },
+          {
+            "id": "decl_arrival_ms",
+            "op": "define",
+            "kind": "property",
+            "name": "arrival_ms",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": -1
+            }
+          },
+          {
+            "id": "decl_jitter_ticks",
+            "op": "define",
+            "kind": "property",
+            "name": "jitter_ticks",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_render_tick",
+            "op": "define",
+            "kind": "property",
+            "name": "render_tick",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": -1
+            }
+          },
+          {
+            "id": "decl_delay_ticks",
+            "op": "define",
+            "kind": "property",
+            "name": "delay_ticks",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 6
+            }
+          },
+          {
+            "id": "decl_minimum_delay",
+            "op": "define",
+            "kind": "property",
+            "name": "minimum_delay",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 6
+            }
+          },
+          {
+            "id": "decl_maximum_delay",
+            "op": "define",
+            "kind": "property",
+            "name": "maximum_delay",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 18
+            }
+          },
+          {
+            "id": "decl_max_extrapolation",
+            "op": "define",
+            "kind": "property",
+            "name": "max_extrapolation",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 2
+            }
+          },
+          {
+            "id": "decl_observe",
+            "op": "define",
+            "kind": "method",
+            "name": "observe",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "tick",
+                "type": "number"
+              },
+              {
+                "name": "now_ms",
+                "type": "number"
+              },
+              {
+                "name": "tick_rate",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_1",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<=",
+                  "left": {
+                    "kind": "ref",
+                    "name": "tick"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "newest"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_2",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_3",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "ref",
+                    "name": "now_ms"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "arrival_ms"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_4",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_5",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">=",
+                  "left": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "newest"
+                    ]
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 0
+                  }
+                },
+                "then": [
+                  {
+                    "id": "decl_elapsed",
+                    "op": "define",
+                    "kind": "variable",
+                    "name": "elapsed",
+                    "modifiers": {},
+                    "type": "number",
+                    "init": {
+                      "kind": "binary",
+                      "op": "/",
+                      "left": {
+                        "kind": "binary",
+                        "op": "*",
+                        "left": {
+                          "kind": "binary",
+                          "op": "-",
+                          "left": {
+                            "kind": "ref",
+                            "name": "now_ms"
+                          },
+                          "right": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "arrival_ms"
+                            ]
+                          }
+                        },
+                        "right": {
+                          "kind": "ref",
+                          "name": "tick_rate"
+                        }
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 1000
+                      }
+                    }
+                  },
+                  {
+                    "id": "decl_deviation",
+                    "op": "define",
+                    "kind": "variable",
+                    "name": "deviation",
+                    "modifiers": {},
+                    "type": "number",
+                    "init": {
+                      "kind": "binary",
+                      "op": "-",
+                      "left": {
+                        "kind": "ref",
+                        "name": "elapsed"
+                      },
+                      "right": {
+                        "kind": "binary",
+                        "op": "-",
+                        "left": {
+                          "kind": "ref",
+                          "name": "tick"
+                        },
+                        "right": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "newest"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "stmt_6",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": "<",
+                      "left": {
+                        "kind": "ref",
+                        "name": "deviation"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 0
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_7",
+                        "op": "assign",
+                        "name": "deviation",
+                        "value": {
+                          "kind": "binary",
+                          "op": "-",
+                          "left": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 0
+                          },
+                          "right": {
+                            "kind": "ref",
+                            "name": "deviation"
+                          }
+                        }
+                      }
+                    ],
+                    "else": null
+                  },
+                  {
+                    "id": "stmt_8",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": ">",
+                      "left": {
+                        "kind": "ref",
+                        "name": "deviation"
+                      },
+                      "right": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "maximum_delay"
+                        ]
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_9",
+                        "op": "assign",
+                        "name": "deviation",
+                        "value": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "maximum_delay"
+                          ]
+                        }
+                      }
+                    ],
+                    "else": null
+                  },
+                  {
+                    "id": "stmt_10",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "jitter_ticks"
+                      ]
+                    },
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "jitter_ticks"
+                        ]
+                      },
+                      "right": {
+                        "kind": "binary",
+                        "op": "*",
+                        "left": {
+                          "kind": "binary",
+                          "op": "-",
+                          "left": {
+                            "kind": "ref",
+                            "name": "deviation"
+                          },
+                          "right": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "jitter_ticks"
+                            ]
+                          }
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "type": "number",
+                          "value": 0.1
+                        }
+                      }
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_11",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "newest"
+                  ]
+                },
+                "value": {
+                  "kind": "ref",
+                  "name": "tick"
+                }
+              },
+              {
+                "id": "stmt_12",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "arrival_ms"
+                  ]
+                },
+                "value": {
+                  "kind": "ref",
+                  "name": "now_ms"
+                }
+              },
+              {
+                "id": "stmt_13",
+                "op": "return",
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "decl_advance",
+            "op": "define",
+            "kind": "method",
+            "name": "advance",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "now_ms",
+                "type": "number"
+              },
+              {
+                "name": "delta_seconds",
+                "type": "number"
+              },
+              {
+                "name": "tick_rate",
+                "type": "number"
+              },
+              {
+                "name": "blend",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_14",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "newest"
+                    ]
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 0
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_15",
+                    "op": "return",
+                    "value": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "render_tick"
+                      ]
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "decl_desired",
+                "op": "define",
+                "kind": "variable",
+                "name": "desired",
+                "modifiers": {},
+                "type": "number",
+                "init": {
+                  "kind": "binary",
+                  "op": "+",
+                  "left": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "minimum_delay"
+                    ]
+                  },
+                  "right": {
+                    "kind": "binary",
+                    "op": "*",
+                    "left": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "jitter_ticks"
+                      ]
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 2
+                    }
+                  }
+                }
+              },
+              {
+                "id": "stmt_16",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "ref",
+                    "name": "desired"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "maximum_delay"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_17",
+                    "op": "assign",
+                    "name": "desired",
+                    "value": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "maximum_delay"
+                      ]
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_18",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "ref",
+                    "name": "desired"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "minimum_delay"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_19",
+                    "op": "assign",
+                    "name": "desired",
+                    "value": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "minimum_delay"
+                      ]
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_20",
+                "op": "set",
+                "target": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "delay_ticks"
+                  ]
+                },
+                "value": {
+                  "kind": "binary",
+                  "op": "+",
+                  "left": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "delay_ticks"
+                    ]
+                  },
+                  "right": {
+                    "kind": "binary",
+                    "op": "*",
+                    "left": {
+                      "kind": "binary",
+                      "op": "-",
+                      "left": {
+                        "kind": "ref",
+                        "name": "desired"
+                      },
+                      "right": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "delay_ticks"
+                        ]
+                      }
+                    },
+                    "right": {
+                      "kind": "ref",
+                      "name": "blend"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "decl_elapsed",
+                "op": "define",
+                "kind": "variable",
+                "name": "elapsed",
+                "modifiers": {},
+                "type": "number",
+                "init": {
+                  "kind": "binary",
+                  "op": "/",
+                  "left": {
+                    "kind": "binary",
+                    "op": "*",
+                    "left": {
+                      "kind": "binary",
+                      "op": "-",
+                      "left": {
+                        "kind": "ref",
+                        "name": "now_ms"
+                      },
+                      "right": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "arrival_ms"
+                        ]
+                      }
+                    },
+                    "right": {
+                      "kind": "ref",
+                      "name": "tick_rate"
+                    }
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 1000
+                  }
+                }
+              },
+              {
+                "id": "stmt_21",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "ref",
+                    "name": "elapsed"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 0
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_22",
+                    "op": "assign",
+                    "name": "elapsed",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_23",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "ref",
+                    "name": "elapsed"
+                  },
+                  "right": {
+                    "kind": "binary",
+                    "op": "+",
+                    "left": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "delay_ticks"
+                      ]
+                    },
+                    "right": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "max_extrapolation"
+                      ]
+                    }
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_24",
+                    "op": "assign",
+                    "name": "elapsed",
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "delay_ticks"
+                        ]
+                      },
+                      "right": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "max_extrapolation"
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "decl_target",
+                "op": "define",
+                "kind": "variable",
+                "name": "target",
+                "modifiers": {},
+                "type": "number",
+                "init": {
+                  "kind": "binary",
+                  "op": "-",
+                  "left": {
+                    "kind": "binary",
+                    "op": "+",
+                    "left": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "newest"
+                      ]
+                    },
+                    "right": {
+                      "kind": "ref",
+                      "name": "elapsed"
+                    }
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "delay_ticks"
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "decl_error",
+                "op": "define",
+                "kind": "variable",
+                "name": "error",
+                "modifiers": {},
+                "type": "number",
+                "init": {
+                  "kind": "binary",
+                  "op": "-",
+                  "left": {
+                    "kind": "ref",
+                    "name": "target"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "render_tick"
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "decl_abs_error",
+                "op": "define",
+                "kind": "variable",
+                "name": "abs_error",
+                "modifiers": {},
+                "type": "number",
+                "init": {
+                  "kind": "ref",
+                  "name": "error"
+                }
+              },
+              {
+                "id": "stmt_25",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "ref",
+                    "name": "abs_error"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 0
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_26",
+                    "op": "assign",
+                    "name": "abs_error",
+                    "value": {
+                      "kind": "binary",
+                      "op": "-",
+                      "left": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 0
+                      },
+                      "right": {
+                        "kind": "ref",
+                        "name": "abs_error"
+                      }
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_27",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "render_tick"
+                    ]
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "type": "number",
+                    "value": 0
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_28",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "render_tick"
+                      ]
+                    },
+                    "value": {
+                      "kind": "ref",
+                      "name": "target"
+                    }
+                  },
+                  {
+                    "id": "stmt_29",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": "<",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "render_tick"
+                        ]
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "type": "number",
+                        "value": 0
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_30",
+                        "op": "set",
+                        "target": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "render_tick"
+                          ]
+                        },
+                        "value": {
+                          "kind": "literal",
+                          "type": "number",
+                          "value": 0
+                        }
+                      }
+                    ],
+                    "else": null
+                  }
+                ],
+                "else": [
+                  {
+                    "id": "stmt_31",
+                    "op": "if",
+                    "condition": {
+                      "kind": "binary",
+                      "op": ">",
+                      "left": {
+                        "kind": "ref",
+                        "name": "abs_error"
+                      },
+                      "right": {
+                        "kind": "binary",
+                        "op": "*",
+                        "left": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "maximum_delay"
+                          ]
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "type": "number",
+                          "value": 2
+                        }
+                      }
+                    },
+                    "then": [
+                      {
+                        "id": "stmt_32",
+                        "op": "set",
+                        "target": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "render_tick"
+                          ]
+                        },
+                        "value": {
+                          "kind": "ref",
+                          "name": "target"
+                        }
+                      },
+                      {
+                        "id": "stmt_33",
+                        "op": "if",
+                        "condition": {
+                          "kind": "binary",
+                          "op": "<",
+                          "left": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "render_tick"
+                            ]
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 0
+                          }
+                        },
+                        "then": [
+                          {
+                            "id": "stmt_34",
+                            "op": "set",
+                            "target": {
+                              "kind": "member",
+                              "parts": [
+                                "this",
+                                "render_tick"
+                              ]
+                            },
+                            "value": {
+                              "kind": "literal",
+                              "type": "number",
+                              "value": 0
+                            }
+                          }
+                        ],
+                        "else": null
+                      }
+                    ],
+                    "else": [
+                      {
+                        "id": "decl_scale",
+                        "op": "define",
+                        "kind": "variable",
+                        "name": "scale",
+                        "modifiers": {},
+                        "type": "number",
+                        "init": {
+                          "kind": "binary",
+                          "op": "+",
+                          "left": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 1
+                          },
+                          "right": {
+                            "kind": "binary",
+                            "op": "*",
+                            "left": {
+                              "kind": "ref",
+                              "name": "error"
+                            },
+                            "right": {
+                              "kind": "literal",
+                              "type": "number",
+                              "value": 0.08
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "stmt_35",
+                        "op": "if",
+                        "condition": {
+                          "kind": "binary",
+                          "op": "<",
+                          "left": {
+                            "kind": "ref",
+                            "name": "scale"
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 0.85
+                          }
+                        },
+                        "then": [
+                          {
+                            "id": "stmt_36",
+                            "op": "assign",
+                            "name": "scale",
+                            "value": {
+                              "kind": "literal",
+                              "type": "number",
+                              "value": 0.85
+                            }
+                          }
+                        ],
+                        "else": null
+                      },
+                      {
+                        "id": "stmt_37",
+                        "op": "if",
+                        "condition": {
+                          "kind": "binary",
+                          "op": ">",
+                          "left": {
+                            "kind": "ref",
+                            "name": "scale"
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "type": "number",
+                            "value": 1.15
+                          }
+                        },
+                        "then": [
+                          {
+                            "id": "stmt_38",
+                            "op": "assign",
+                            "name": "scale",
+                            "value": {
+                              "kind": "literal",
+                              "type": "number",
+                              "value": 1.15
+                            }
+                          }
+                        ],
+                        "else": null
+                      },
+                      {
+                        "id": "stmt_39",
+                        "op": "set",
+                        "target": {
+                          "kind": "member",
+                          "parts": [
+                            "this",
+                            "render_tick"
+                          ]
+                        },
+                        "value": {
+                          "kind": "binary",
+                          "op": "+",
+                          "left": {
+                            "kind": "member",
+                            "parts": [
+                              "this",
+                              "render_tick"
+                            ]
+                          },
+                          "right": {
+                            "kind": "binary",
+                            "op": "*",
+                            "left": {
+                              "kind": "binary",
+                              "op": "*",
+                              "left": {
+                                "kind": "ref",
+                                "name": "delta_seconds"
+                              },
+                              "right": {
+                                "kind": "ref",
+                                "name": "tick_rate"
+                              }
+                            },
+                            "right": {
+                              "kind": "ref",
+                              "name": "scale"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "stmt_40",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "render_tick"
+                    ]
+                  },
+                  "right": {
+                    "kind": "binary",
+                    "op": "+",
+                    "left": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "newest"
+                      ]
+                    },
+                    "right": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "max_extrapolation"
+                      ]
+                    }
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_41",
+                    "op": "set",
+                    "target": {
+                      "kind": "member",
+                      "parts": [
+                        "this",
+                        "render_tick"
+                      ]
+                    },
+                    "value": {
+                      "kind": "binary",
+                      "op": "+",
+                      "left": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "newest"
+                        ]
+                      },
+                      "right": {
+                        "kind": "member",
+                        "parts": [
+                          "this",
+                          "max_extrapolation"
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_42",
+                "op": "return",
+                "value": {
+                  "kind": "member",
+                  "parts": [
+                    "this",
+                    "render_tick"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

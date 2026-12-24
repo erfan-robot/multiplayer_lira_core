@@ -1,0 +1,6 @@
+{
+  "summary": "Sequence admission rules from MimicoInputQueue; no payload storage.",
+  "methods": {
+    "submit_sequence": "Sequence admission rules from MimicoInputQueue; no payload storage."
+  }
+}

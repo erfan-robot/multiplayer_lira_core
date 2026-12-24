@@ -1,0 +1,41 @@
+[
+  {
+    "label": "Generation",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "input_history generated generated generated\ninput_queue generated generated generated\nreconciliation generated generated generated\nsnapshot_buffer generated generated generated\ninventory generated generated generated\nplayer generated generated generated\nmovement_state generated generated generated\nreplay_coordinator generated generated generated\nsnapshot_timeline generated generated generated\nrewind_guard generated generated generated\ninterpolation generated generated generated\nserver_input_queue generated generated generated\nclient_history generated generated generated\nrewind_plan generated generated generated\nsnapshot_clock generated generated generated\n",
+    "stderr": "\u001b[0m\u001b[32mTask\u001b[0m \u001b[0m\u001b[36mgenerate\u001b[0m deno run --allow-read --allow-write=generated tools/generate.ts\n"
+  },
+  {
+    "label": "Compiler regression tests",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "\u001b[0m\u001b[38;5;245mrunning 13 tests from ./tests/compiler_test.ts\u001b[0m\nuploaded IR fixture: input_history ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(16ms)\u001b[0m\nuploaded IR fixture: input_queue ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nuploaded IR fixture: reconciliation ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(821µs)\u001b[0m\nuploaded IR fixture: snapshot_buffer ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(754µs)\u001b[0m\nuploaded IR fixture: inventory ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(757µs)\u001b[0m\nuploaded IR fixture: player ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(633µs)\u001b[0m\nuploaded IR fixture: movement_state ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(752µs)\u001b[0m\nuploaded IR fixture: replay_coordinator ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nuploaded IR fixture: snapshot_timeline ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nuploaded IR fixture: rewind_guard ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(807µs)\u001b[0m\nuploaded IR fixture: interpolation ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(677µs)\u001b[0m\nreject unrecognized IR version, operation, modifier and type ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nsynthetic backend probes: list parameter and float division ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\n\n\u001b[0m\u001b[32mok\u001b[0m | 13 passed | 0 failed \u001b[0m\u001b[38;5;245m(31ms)\u001b[0m\n\n",
+    "stderr": "\u001b[0m\u001b[32mTask\u001b[0m \u001b[0m\u001b[36mtest:compiler\u001b[0m deno test --allow-read tests/compiler_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/compiler_test.ts\n"
+  },
+  {
+    "label": "TypeScript runtime tests",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "\u001b[0m\u001b[38;5;245mrunning 15 tests from ./tests/conformance_test.ts\u001b[0m\ninput_history ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(2ms)\u001b[0m\ninput_queue ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nreconciliation ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nsnapshot_buffer ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\ninventory ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(925µs)\u001b[0m\nplayer ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(961µs)\u001b[0m\nmovement_state ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(806µs)\u001b[0m\nreplay_coordinator ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nsnapshot_timeline ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nrewind_guard ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(931µs)\u001b[0m\ninterpolation ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(963µs)\u001b[0m\nserver_input_queue ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nclient_history ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nrewind_plan ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nsnapshot_clock ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\n\u001b[0m\u001b[38;5;245mrunning 4 tests from ./tests/history_test.ts\u001b[0m\nempty and reset ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(689µs)\u001b[0m\nack prefix and stale ack ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(85µs)\u001b[0m\ncapacity and bridge ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(141µs)\u001b[0m\nno bridge and small batch ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(93µs)\u001b[0m\n\u001b[0m\u001b[38;5;245mrunning 1 test from ./tests/replay_adapter_test.ts\u001b[0m\nReplaySession calls native port only for planned inputs ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(2ms)\u001b[0m\n\u001b[0m\u001b[38;5;245mrunning 2 tests from ./tests/network_lab_test.ts\u001b[0m\npayload retention, resync and server input envelope ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(11ms)\u001b[0m\nnetwork lab: loss, variable delay, reordered snapshots, final reconciliation ...\n\u001b[0m\u001b[38;5;245m------- post-test output -------\u001b[0m\nNETWORK_LAB {\"inputDrops\":18,\"snapshotDrops\":12,\"replayed\":136,\"corrections\":48,\"discarded\":27,\"maxPending\":8,\"exact\":50,\"serverAck\":56,\"serverState\":119,\"clientState\":119}\n\u001b[0m\u001b[38;5;245m----- post-test output end -----\u001b[0m\nnetwork lab: loss, variable delay, reordered snapshots, final reconciliation ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\n\n\u001b[0m\u001b[32mok\u001b[0m | 22 passed | 0 failed \u001b[0m\u001b[38;5;245m(116ms)\u001b[0m\n\n",
+    "stderr": "\u001b[0m\u001b[32mTask\u001b[0m \u001b[0m\u001b[36mtest\u001b[0m deno test --allow-read tests/conformance_test.ts tests/history_test.ts tests/replay_adapter_test.ts tests/network_lab_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/conformance_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/history_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/replay_adapter_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/network_lab_test.ts\n"
+  },
+  {
+    "label": "Godot runtime tests",
+    "ok": false,
+    "error": "NotFound: Failed to spawn 'godot': entity not found"
+  },
+  {
+    "label": "Godot native adapter contract",
+    "ok": false,
+    "error": "NotFound: Failed to spawn 'godot': entity not found"
+  },
+  {
+    "label": "Godot native input ports",
+    "ok": false,
+    "error": "NotFound: Failed to spawn 'godot': entity not found"
+  }
+]

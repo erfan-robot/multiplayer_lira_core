@@ -1,0 +1,58 @@
+[
+  {
+    "label": "Generation",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "input_history generated generated generated generated/typescript/regression/input/input_history.ts generated/godot/regression/input/input_history.gd\ninput_queue generated generated generated generated/typescript/regression/input/input_queue.ts generated/godot/regression/input/input_queue.gd\nreconciliation generated generated generated generated/typescript/regression/prediction/reconciliation.ts generated/godot/regression/prediction/reconciliation.gd\nsnapshot_buffer generated generated generated generated/typescript/regression/snapshots/snapshot_buffer.ts generated/godot/regression/snapshots/snapshot_buffer.gd\ninventory generated generated generated generated/typescript/examples/inventory/inventory.ts generated/godot/examples/inventory/inventory.gd\nplayer generated generated generated generated/typescript/examples/entities/player.ts generated/godot/examples/entities/player.gd\nmovement_state generated generated generated generated/typescript/examples/state_machine/movement_state.ts generated/godot/examples/state_machine/movement_state.gd\nreplay_coordinator generated generated generated generated/typescript/mimico/prediction/replay_coordinator.ts generated/godot/mimico/prediction/replay_coordinator.gd\nsnapshot_timeline generated generated generated generated/typescript/mimico/snapshots/snapshot_timeline.ts generated/godot/mimico/snapshots/snapshot_timeline.gd\nrewind_guard generated generated generated generated/typescript/mimico/lag_compensation/rewind_guard.ts generated/godot/mimico/lag_compensation/rewind_guard.gd\ninterpolation generated generated generated generated/typescript/mimico/snapshots/interpolation.ts generated/godot/mimico/snapshots/interpolation.gd\nserver_input_queue generated generated generated generated/typescript/mimico/input/server_input_queue.ts generated/godot/mimico/input/server_input_queue.gd\nclient_history generated generated generated generated/typescript/mimico/input/client_history.ts generated/godot/mimico/input/client_history.gd\nrewind_plan generated generated generated generated/typescript/mimico/lag_compensation/rewind_plan.ts generated/godot/mimico/lag_compensation/rewind_plan.gd\nsnapshot_clock generated generated generated generated/typescript/mimico/snapshots/snapshot_clock.ts generated/godot/mimico/snapshots/snapshot_clock.gd\n",
+    "stderr": "\u001b[0m\u001b[32mTask\u001b[0m \u001b[0m\u001b[36mgenerate\u001b[0m deno run --allow-read --allow-write=generated tools/generate.ts\n"
+  },
+  {
+    "label": "Compiler regression tests",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "\u001b[0m\u001b[38;5;245mrunning 17 tests from ./tests/compiler_test.ts\u001b[0m\nuploaded IR fixture: input_history ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(14ms)\u001b[0m\nuploaded IR fixture: input_queue ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nuploaded IR fixture: reconciliation ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nuploaded IR fixture: snapshot_buffer ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(785µs)\u001b[0m\nuploaded IR fixture: inventory ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(953µs)\u001b[0m\nuploaded IR fixture: player ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(767µs)\u001b[0m\nuploaded IR fixture: movement_state ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(788µs)\u001b[0m\nuploaded IR fixture: replay_coordinator ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nuploaded IR fixture: snapshot_timeline ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nuploaded IR fixture: rewind_guard ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(824µs)\u001b[0m\nuploaded IR fixture: interpolation ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(950µs)\u001b[0m\nuploaded IR fixture: server_input_queue ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nuploaded IR fixture: client_history ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nuploaded IR fixture: rewind_plan ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(933µs)\u001b[0m\nuploaded IR fixture: snapshot_clock ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nreject unrecognized IR version, operation, modifier and type ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nsynthetic backend probes: list parameter and float division ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\n\u001b[0m\u001b[38;5;245mrunning 4 tests from ./tests/layout_test.ts\u001b[0m\nmodule layout separates deployable, example and regression packages ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(703µs)\u001b[0m\nmoving a module area updates both targets and entrypoints ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(6ms)\u001b[0m\npartial generation never exports missing target ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(273µs)\u001b[0m\nlayout rejects collisions and path traversal; cleanup validates previous manifest ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(745µs)\u001b[0m\n\n\u001b[0m\u001b[32mok\u001b[0m | 21 passed | 0 failed \u001b[0m\u001b[38;5;245m(73ms)\u001b[0m\n\n",
+    "stderr": "\u001b[0m\u001b[32mTask\u001b[0m \u001b[0m\u001b[36mtest:compiler\u001b[0m deno test --allow-read tests/compiler_test.ts tests/layout_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/compiler_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/layout_test.ts\n"
+  },
+  {
+    "label": "TypeScript runtime tests",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "\u001b[0m\u001b[38;5;245mrunning 15 tests from ./tests/conformance_test.ts\u001b[0m\ninput_history ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(3ms)\u001b[0m\ninput_queue ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nreconciliation ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nsnapshot_buffer ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\ninventory ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nplayer ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nmovement_state ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nreplay_coordinator ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nsnapshot_timeline ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nrewind_guard ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\ninterpolation ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(990µs)\u001b[0m\nserver_input_queue ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nclient_history ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nrewind_plan ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\nsnapshot_clock ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(1ms)\u001b[0m\n\u001b[0m\u001b[38;5;245mrunning 4 tests from ./tests/history_test.ts\u001b[0m\nempty and reset ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(2ms)\u001b[0m\nack prefix and stale ack ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(69µs)\u001b[0m\ncapacity and bridge ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(104µs)\u001b[0m\nno bridge and small batch ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(129µs)\u001b[0m\n\u001b[0m\u001b[38;5;245mrunning 1 test from ./tests/replay_adapter_test.ts\u001b[0m\nReplaySession calls native port only for planned inputs ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(4ms)\u001b[0m\n\u001b[0m\u001b[38;5;245mrunning 2 tests from ./tests/network_lab_test.ts\u001b[0m\npayload retention, resync and server input envelope ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(11ms)\u001b[0m\nnetwork lab: loss, variable delay, reordered snapshots, final reconciliation ...\n\u001b[0m\u001b[38;5;245m------- post-test output -------\u001b[0m\nNETWORK_LAB {\"inputDrops\":18,\"snapshotDrops\":12,\"replayed\":136,\"corrections\":48,\"discarded\":27,\"maxPending\":8,\"exact\":50,\"serverAck\":56,\"serverState\":119,\"clientState\":119}\n\u001b[0m\u001b[38;5;245m----- post-test output end -----\u001b[0m\nnetwork lab: loss, variable delay, reordered snapshots, final reconciliation ... \u001b[0m\u001b[32mok\u001b[0m \u001b[0m\u001b[38;5;245m(2ms)\u001b[0m\n\n\u001b[0m\u001b[32mok\u001b[0m | 22 passed | 0 failed \u001b[0m\u001b[38;5;245m(125ms)\u001b[0m\n\n",
+    "stderr": "\u001b[0m\u001b[32mTask\u001b[0m \u001b[0m\u001b[36mtest\u001b[0m deno test --allow-read tests/conformance_test.ts tests/history_test.ts tests/replay_adapter_test.ts tests/network_lab_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/conformance_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/history_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/replay_adapter_test.ts\n\u001b[0m\u001b[32mCheck\u001b[0m tests/network_lab_test.ts\n"
+  },
+  {
+    "label": "Godot executable",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "4.8.stable.official.6b1d9928d\r\n",
+    "stderr": ""
+  },
+  {
+    "label": "Godot runtime tests",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\r\n\r\nMIMICO_TEST_COMPLETE cases=585 failures=0\r\nFailures: 0\r\n",
+    "stderr": ""
+  },
+  {
+    "label": "Godot native adapter contract",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\r\n\r\nMIMICO_ADAPTER_COMPLETE failures=0\r\n",
+    "stderr": ""
+  },
+  {
+    "label": "Godot native input ports",
+    "ok": true,
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\r\n\r\nMIMICO_INPUT_PORT_COMPLETE failures=0\r\n",
+    "stderr": ""
+  }
+]

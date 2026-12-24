@@ -1,0 +1,7 @@
+{
+  "summary": "Adaptive snapshot presentation clock from original MimicoSnapshotBuffer. Time and exponential blend are injected.",
+  "methods": {
+    "observe": "Update latest snapshot tick and exponentially averaged arrival jitter; ignore stale ticks and backward arrival times.",
+    "advance": "Update adaptive delay and render clock using supplied monotonic time, delta, tick rate and blend = 1-exp(-2*delta). No direct engine clock access."
+  }
+}

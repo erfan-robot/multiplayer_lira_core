@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "buildKind": "fresh",
+  "liraRevision": "b8df6297eb115b1b4c793c6dcc58b2c96d9f6c59",
+  "modules": [
+    {
+      "name": "input_history",
+      "class": "InputHistoryManager",
+      "package": "regression",
+      "area": "input",
+      "role": "Manager",
+      "paths": {
+        "typescript": "generated/typescript/regression/input/input_history.ts",
+        "gdscript": "generated/godot/regression/input/input_history.gd",
+        "ir": "generated/ir/regression/input/input_history.json",
+        "facts": "generated/analysis/regression/input/input_history.facts.json",
+        "keywords": "generated/analysis/regression/input/input_history.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "input_queue",
+      "class": "InputQueue",
+      "package": "regression",
+      "area": "input",
+      "role": "Manager",
+      "paths": {
+        "typescript": "generated/typescript/regression/input/input_queue.ts",
+        "gdscript": "generated/godot/regression/input/input_queue.gd",
+        "ir": "generated/ir/regression/input/input_queue.json",
+        "facts": "generated/analysis/regression/input/input_queue.facts.json",
+        "keywords": "generated/analysis/regression/input/input_queue.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "reconciliation",
+      "class": "ReconciliationService",
+      "package": "regression",
+      "area": "prediction",
+      "role": "Service",
+      "paths": {
+        "typescript": "generated/typescript/regression/prediction/reconciliation.ts",
+        "gdscript": "generated/godot/regression/prediction/reconciliation.gd",
+        "ir": "generated/ir/regression/prediction/reconciliation.json",
+        "facts": "generated/analysis/regression/prediction/reconciliation.facts.json",
+        "keywords": "generated/analysis/regression/prediction/reconciliation.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "snapshot_buffer",
+      "class": "SnapshotBuffer",
+      "package": "regression",
+      "area": "snapshots",
+      "role": "Manager",
+      "paths": {
+        "typescript": "generated/typescript/regression/snapshots/snapshot_buffer.ts",
+        "gdscript": "generated/godot/regression/snapshots/snapshot_buffer.gd",
+        "ir": "generated/ir/regression/snapshots/snapshot_buffer.json",
+        "facts": "generated/analysis/regression/snapshots/snapshot_buffer.facts.json",
+        "keywords": "generated/analysis/regression/snapshots/snapshot_buffer.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "inventory",
+      "class": "InventoryEntity",
+      "package": "examples",
+      "area": "inventory",
+      "role": "Entity",
+      "paths": {
+        "typescript": "generated/typescript/examples/inventory/inventory.ts",
+        "gdscript": "generated/godot/examples/inventory/inventory.gd",
+        "ir": "generated/ir/examples/inventory/inventory.json",
+        "facts": "generated/analysis/examples/inventory/inventory.facts.json",
+        "keywords": "generated/analysis/examples/inventory/inventory.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "player",
+      "class": "PlayerEntity",
+      "package": "examples",
+      "area": "entities",
+      "role": "Entity",
+      "paths": {
+        "typescript": "generated/typescript/examples/entities/player.ts",
+        "gdscript": "generated/godot/examples/entities/player.gd",
+        "ir": "generated/ir/examples/entities/player.json",
+        "facts": "generated/analysis/examples/entities/player.facts.json",
+        "keywords": "generated/analysis/examples/entities/player.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "movement_state",
+      "class": "MovementStateMachine",
+      "package": "examples",
+      "area": "state_machine",
+      "role": "StateMachine",
+      "paths": {
+        "typescript": "generated/typescript/examples/state_machine/movement_state.ts",
+        "gdscript": "generated/godot/examples/state_machine/movement_state.gd",
+        "ir": "generated/ir/examples/state_machine/movement_state.json",
+        "facts": "generated/analysis/examples/state_machine/movement_state.facts.json",
+        "keywords": "generated/analysis/examples/state_machine/movement_state.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "replay_coordinator",
+      "class": "ReplayCoordinator",
+      "package": "mimico",
+      "area": "prediction",
+      "role": "Manager",
+      "paths": {
+        "typescript": "generated/typescript/mimico/prediction/replay_coordinator.ts",
+        "gdscript": "generated/godot/mimico/prediction/replay_coordinator.gd",
+        "ir": "generated/ir/mimico/prediction/replay_coordinator.json",
+        "facts": "generated/analysis/mimico/prediction/replay_coordinator.facts.json",
+        "keywords": "generated/analysis/mimico/prediction/replay_coordinator.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "snapshot_timeline",
+      "class": "SnapshotTimeline",
+      "package": "mimico",
+      "area": "snapshots",
+      "role": "Manager",
+      "paths": {
+        "typescript": "generated/typescript/mimico/snapshots/snapshot_timeline.ts",
+        "gdscript": "generated/godot/mimico/snapshots/snapshot_timeline.gd",
+        "ir": "generated/ir/mimico/snapshots/snapshot_timeline.json",
+        "facts": "generated/analysis/mimico/snapshots/snapshot_timeline.facts.json",
+        "keywords": "generated/analysis/mimico/snapshots/snapshot_timeline.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "rewind_guard",
+      "class": "RewindGuard",
+      "package": "mimico",
+      "area": "lag_compensation",
+      "role": "Service",
+      "paths": {
+        "typescript": "generated/typescript/mimico/lag_compensation/rewind_guard.ts",
+        "gdscript": "generated/godot/mimico/lag_compensation/rewind_guard.gd",
+        "ir": "generated/ir/mimico/lag_compensation/rewind_guard.json",
+        "facts": "generated/analysis/mimico/lag_compensation/rewind_guard.facts.json",
+        "keywords": "generated/analysis/mimico/lag_compensation/rewind_guard.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "interpolation",
+      "class": "InterpolationService",
+      "package": "mimico",
+      "area": "snapshots",
+      "role": "Service",
+      "paths": {
+        "typescript": "generated/typescript/mimico/snapshots/interpolation.ts",
+        "gdscript": "generated/godot/mimico/snapshots/interpolation.gd",
+        "ir": "generated/ir/mimico/snapshots/interpolation.json",
+        "facts": "generated/analysis/mimico/snapshots/interpolation.facts.json",
+        "keywords": "generated/analysis/mimico/snapshots/interpolation.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "server_input_queue",
+      "class": "ServerInputQueue",
+      "package": "mimico",
+      "area": "input",
+      "role": "Manager",
+      "paths": {
+        "typescript": "generated/typescript/mimico/input/server_input_queue.ts",
+        "gdscript": "generated/godot/mimico/input/server_input_queue.gd",
+        "ir": "generated/ir/mimico/input/server_input_queue.json",
+        "facts": "generated/analysis/mimico/input/server_input_queue.facts.json",
+        "keywords": "generated/analysis/mimico/input/server_input_queue.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "client_history",
+      "class": "ClientInputHistory",
+      "package": "mimico",
+      "area": "input",
+      "role": "Manager",
+      "paths": {
+        "typescript": "generated/typescript/mimico/input/client_history.ts",
+        "gdscript": "generated/godot/mimico/input/client_history.gd",
+        "ir": "generated/ir/mimico/input/client_history.json",
+        "facts": "generated/analysis/mimico/input/client_history.facts.json",
+        "keywords": "generated/analysis/mimico/input/client_history.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "rewind_plan",
+      "class": "RewindPlanner",
+      "package": "mimico",
+      "area": "lag_compensation",
+      "role": "Service",
+      "paths": {
+        "typescript": "generated/typescript/mimico/lag_compensation/rewind_plan.ts",
+        "gdscript": "generated/godot/mimico/lag_compensation/rewind_plan.gd",
+        "ir": "generated/ir/mimico/lag_compensation/rewind_plan.json",
+        "facts": "generated/analysis/mimico/lag_compensation/rewind_plan.facts.json",
+        "keywords": "generated/analysis/mimico/lag_compensation/rewind_plan.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    },
+    {
+      "name": "snapshot_clock",
+      "class": "AdaptiveSnapshotClock",
+      "package": "mimico",
+      "area": "snapshots",
+      "role": "Manager",
+      "paths": {
+        "typescript": "generated/typescript/mimico/snapshots/snapshot_clock.ts",
+        "gdscript": "generated/godot/mimico/snapshots/snapshot_clock.gd",
+        "ir": "generated/ir/mimico/snapshots/snapshot_clock.json",
+        "facts": "generated/analysis/mimico/snapshots/snapshot_clock.facts.json",
+        "keywords": "generated/analysis/mimico/snapshots/snapshot_clock.keywords.json"
+      },
+      "status": {
+        "typescript": "generated",
+        "gdscript": "generated",
+        "ir": "generated",
+        "facts": "available",
+        "keywords": "available"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "name": "server_input_queue.keywords.json",
+    "target": "keywords",
+    "code": "{\n  \"keywords\": [\n    \"builtin.append\",\n    \"decl.class\",\n    \"decl.method\",\n    \"decl.property\",\n    \"decl.variable\",\n    \"expr.binary.+\",\n    \"expr.binary.-\",\n    \"expr.binary.<\",\n    \"expr.binary.<=\",\n    \"expr.binary.==\",\n    \"expr.binary.>\",\n    \"expr.binary.>=\",\n    \"expr.call\",\n    \"expr.index\",\n    \"expr.list\",\n    \"expr.literal.number\",\n    \"expr.member\",\n    \"expr.ref\",\n    \"mod.export\",\n    \"stmt.assign\",\n    \"stmt.call\",\n    \"stmt.if\",\n    \"stmt.return\",\n    \"stmt.set\",\n    \"stmt.while\",\n    \"type.list\",\n    \"type.number\"\n  ],\n  \"targets\": {\n    \"ts\": [],\n    \"py\": [],\n    \"lira\": []\n  }\n}"
+  }
+]

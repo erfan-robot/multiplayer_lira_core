@@ -1,0 +1,9 @@
+{
+  "nodeModulesDir": "auto",
+  "tasks": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vite build",
+    "test:native": "deno run --allow-read --allow-env --allow-sys --allow-write=../../generated/babylon-native-report.json tools/native-check.ts",
+    "verify": "deno task test:native && deno task build"
+  }
+}

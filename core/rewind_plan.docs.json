@@ -1,0 +1,6 @@
+{
+  "summary": "Historical tick sampling equivalent to the original floor/ceil availability check.",
+  "methods": {
+    "sample_ticks": "For sorted unique retained ticks and a millitick timestamp, return the exact pair or adjacent tick pair. Missing ticks or out-of-range requests return an empty list."
+  }
+}

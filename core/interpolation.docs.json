@@ -1,0 +1,6 @@
+{
+  "summary": "Scalar interpolation weight. Engine interpolates its own vectors and rotations.",
+  "methods": {
+    "alpha": "Compute clamped blending weight between two timestamps; degenerate interval returns zero."
+  }
+}

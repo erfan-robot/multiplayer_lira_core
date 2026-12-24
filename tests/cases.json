@@ -1,0 +1,7628 @@
+{
+  "input_history": [
+    {
+      "method": "batch_indices",
+      "args": [],
+      "expected": []
+    }
+  ],
+  "input_queue": [
+    {
+      "method": "submit_sequence",
+      "args": [
+        121,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "method": "submit_sequence",
+      "args": [
+        1,
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "method": "submit_sequence",
+      "args": [
+        1,
+        1
+      ],
+      "expected": 0
+    }
+  ],
+  "reconciliation": [
+    {
+      "method": "accept_ack",
+      "args": [
+        4
+      ],
+      "expected": 1
+    },
+    {
+      "method": "accept_ack",
+      "args": [
+        3
+      ],
+      "expected": 0
+    },
+    {
+      "method": "should_replay",
+      "args": [
+        4
+      ],
+      "expected": 0
+    },
+    {
+      "method": "should_replay",
+      "args": [
+        5
+      ],
+      "expected": 1
+    }
+  ],
+  "snapshot_buffer": [
+    {
+      "method": "insert_tick",
+      "args": [
+        500,
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        500,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        139,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        140,
+        0
+      ],
+      "expected": 1
+    }
+  ],
+  "inventory": [
+    {
+      "method": "add",
+      "args": [
+        8
+      ],
+      "expected": 1
+    },
+    {
+      "method": "add",
+      "args": [
+        3
+      ],
+      "expected": 0
+    },
+    {
+      "method": "remove",
+      "args": [
+        9
+      ],
+      "expected": 0
+    },
+    {
+      "method": "remove",
+      "args": [
+        2
+      ],
+      "expected": 1
+    }
+  ],
+  "player": [
+    {
+      "method": "matches_identity",
+      "args": [
+        0,
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "method": "matches_identity",
+      "args": [
+        1,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "method": "matches_identity",
+      "args": [
+        0,
+        1
+      ],
+      "expected": 0
+    }
+  ],
+  "movement_state": [
+    {
+      "method": "update",
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "method": "update",
+      "args": [
+        0
+      ],
+      "expected": 0
+    }
+  ],
+  "replay_coordinator": [
+    {
+      "method": "plan_steps",
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "method": "can_accept_snapshot",
+      "args": [
+        10,
+        3
+      ],
+      "expected": 1
+    },
+    {
+      "method": "commit_snapshot",
+      "args": [
+        10,
+        3
+      ],
+      "expected": 1,
+      "properties": {
+        "last_predicted": 3,
+        "last_ack": 3,
+        "last_authority_tick": 10
+      }
+    },
+    {
+      "method": "plan_steps",
+      "args": [
+        [
+          1,
+          3,
+          4,
+          5,
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "method": "complete_step",
+      "args": [
+        4
+      ],
+      "expected": 1
+    },
+    {
+      "method": "complete_step",
+      "args": [
+        4
+      ],
+      "expected": 0
+    },
+    {
+      "method": "plan_steps",
+      "args": [
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        5,
+        6
+      ]
+    },
+    {
+      "method": "can_accept_snapshot",
+      "args": [
+        9,
+        4
+      ],
+      "expected": 0
+    },
+    {
+      "method": "commit_snapshot",
+      "args": [
+        11,
+        2
+      ],
+      "expected": 0,
+      "properties": {
+        "last_authority_tick": 10,
+        "last_ack": 3,
+        "last_predicted": 4
+      }
+    },
+    {
+      "method": "commit_snapshot",
+      "args": [
+        11,
+        4
+      ],
+      "expected": 1
+    },
+    {
+      "method": "plan_steps",
+      "args": [
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        5,
+        6
+      ]
+    },
+    {
+      "method": "complete_step",
+      "args": [
+        5
+      ],
+      "expected": 1
+    },
+    {
+      "method": "complete_step",
+      "args": [
+        6
+      ],
+      "expected": 1
+    },
+    {
+      "method": "commit_snapshot",
+      "args": [
+        12,
+        4
+      ],
+      "expected": 1
+    },
+    {
+      "method": "is_replay",
+      "args": [
+        5
+      ],
+      "expected": 1
+    },
+    {
+      "method": "is_replay",
+      "args": [
+        7
+      ],
+      "expected": 0
+    },
+    {
+      "method": "plan_steps",
+      "args": [
+        [
+          5,
+          6,
+          7
+        ]
+      ],
+      "expected": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "reset_values",
+      "args": [],
+      "expected": null,
+      "properties": {
+        "initialized": 0,
+        "last_predicted": 0
+      }
+    }
+  ],
+  "snapshot_timeline": [
+    {
+      "method": "bracket",
+      "args": [
+        1000
+      ],
+      "expected": []
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        10
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        14
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        12
+      ],
+      "expected": 1,
+      "properties": {
+        "ticks": [
+          10,
+          12,
+          14
+        ]
+      }
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        12
+      ],
+      "expected": 0
+    },
+    {
+      "method": "bracket",
+      "args": [
+        9500
+      ],
+      "expected": [
+        10,
+        10
+      ]
+    },
+    {
+      "method": "bracket",
+      "args": [
+        12000
+      ],
+      "expected": [
+        12,
+        12
+      ]
+    },
+    {
+      "method": "bracket",
+      "args": [
+        12500
+      ],
+      "expected": [
+        12,
+        14
+      ]
+    },
+    {
+      "method": "bracket",
+      "args": [
+        20000
+      ],
+      "expected": [
+        14,
+        14
+      ]
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        15
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        16
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        17
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        18
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        19
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        20
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        21
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        22
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        23
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        24
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        25
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        26
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        27
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        28
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        29
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        30
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        31
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        32
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        33
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        34
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        35
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        36
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        37
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        38
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        39
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        40
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        41
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        42
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        43
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        44
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        45
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        46
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        47
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        48
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        49
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        50
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        51
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        52
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        53
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        54
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        55
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        56
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        57
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        58
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        59
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        60
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        61
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        62
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        63
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        64
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        65
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        66
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        67
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        68
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        69
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        70
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        71
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        72
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        73
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        74
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        75
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        76
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        77
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        78
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        79
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        80
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        81
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        82
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        83
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        84
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        85
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        86
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        87
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        88
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        89
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        90
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        91
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        92
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        93
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        94
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        95
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        96
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        97
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        98
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        99
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        100
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        101
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        102
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        103
+      ],
+      "expected": 1
+    },
+    {
+      "method": "insert_tick",
+      "args": [
+        104
+      ],
+      "expected": 1
+    },
+    {
+      "method": "bracket",
+      "args": [
+        0
+      ],
+      "expected": [
+        15,
+        15
+      ],
+      "properties": {
+        "ticks": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ]
+      }
+    }
+  ],
+  "rewind_guard": [
+    {
+      "method": "can_sample",
+      "args": [
+        9500,
+        10,
+        20
+      ],
+      "expected": 0
+    },
+    {
+      "method": "can_sample",
+      "args": [
+        10000,
+        10,
+        20
+      ],
+      "expected": 1
+    },
+    {
+      "method": "can_sample",
+      "args": [
+        20500,
+        10,
+        20
+      ],
+      "expected": 0
+    },
+    {
+      "method": "can_sample",
+      "args": [
+        14500,
+        10,
+        20
+      ],
+      "expected": 1
+    },
+    {
+      "method": "can_sample",
+      "args": [
+        0,
+        -1,
+        -1
+      ],
+      "expected": 0
+    },
+    {
+      "method": "can_interpolate",
+      "args": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "expected": 1
+    },
+    {
+      "method": "can_interpolate",
+      "args": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "expected": 0
+    },
+    {
+      "method": "can_interpolate",
+      "args": [
+        1,
+        3,
+        1,
+        4
+      ],
+      "expected": 0
+    }
+  ],
+  "interpolation": [
+    {
+      "method": "alpha",
+      "args": [
+        10.5,
+        10,
+        12
+      ],
+      "expected": 0.25
+    },
+    {
+      "method": "alpha",
+      "args": [
+        8,
+        10,
+        12
+      ],
+      "expected": 0
+    },
+    {
+      "method": "alpha",
+      "args": [
+        15,
+        10,
+        12
+      ],
+      "expected": 1
+    },
+    {
+      "method": "alpha",
+      "args": [
+        10,
+        10,
+        10
+      ],
+      "expected": 0
+    }
+  ],
+  "server_input_queue": [
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "properties": {
+        "ack": 0,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "skipped": 0,
+        "latest": 0,
+        "started": 0,
+        "warmup": 0,
+        "starved": 0,
+        "last_sequence": 0,
+        "pending": []
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          0,
+          -1,
+          1,
+          1,
+          121,
+          3,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        5,
+        6
+      ],
+      "properties": {
+        "ack": 0,
+        "missing": 0,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 0,
+        "warmup": 0,
+        "starved": 0,
+        "last_sequence": 0,
+        "pending": [
+          1,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "properties": {
+        "ack": 0,
+        "missing": 0,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 0,
+        "warmup": 1,
+        "starved": 0,
+        "last_sequence": 0,
+        "pending": [
+          1,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "properties": {
+        "ack": 0,
+        "missing": 0,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 0,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 0,
+        "pending": [
+          1,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "properties": {
+        "ack": 1,
+        "missing": 0,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 1,
+        "pending": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        2,
+        2
+      ],
+      "properties": {
+        "ack": 2,
+        "missing": 0,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 2,
+        "pending": [
+          3
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        3,
+        3
+      ],
+      "properties": {
+        "ack": 3,
+        "missing": 0,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        4,
+        3
+      ],
+      "properties": {
+        "ack": 4,
+        "missing": 1,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 1,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        5,
+        3
+      ],
+      "properties": {
+        "ack": 5,
+        "missing": 2,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 2,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        6,
+        3
+      ],
+      "properties": {
+        "ack": 6,
+        "missing": 3,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 3,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        7,
+        3
+      ],
+      "properties": {
+        "ack": 7,
+        "missing": 4,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 4,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        8,
+        3
+      ],
+      "properties": {
+        "ack": 8,
+        "missing": 5,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 5,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        9,
+        3
+      ],
+      "properties": {
+        "ack": 9,
+        "missing": 6,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 6,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        3,
+        9,
+        3
+      ],
+      "properties": {
+        "ack": 9,
+        "missing": 7,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 7,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        3,
+        9,
+        3
+      ],
+      "properties": {
+        "ack": 9,
+        "missing": 8,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 8,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        3,
+        9,
+        3
+      ],
+      "properties": {
+        "ack": 9,
+        "missing": 9,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 9,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        3,
+        9,
+        3
+      ],
+      "properties": {
+        "ack": 9,
+        "missing": 10,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 3,
+        "started": 1,
+        "warmup": 2,
+        "starved": 10,
+        "last_sequence": 3,
+        "pending": []
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          10,
+          34,
+          33
+        ]
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 9,
+        "missing": 10,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 34,
+        "started": 1,
+        "warmup": 2,
+        "starved": 10,
+        "last_sequence": 3,
+        "pending": [
+          10,
+          34,
+          33
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        33,
+        33
+      ],
+      "properties": {
+        "ack": 33,
+        "missing": 10,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 23,
+        "latest": 34,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 33,
+        "pending": [
+          34
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        34,
+        34
+      ],
+      "properties": {
+        "ack": 34,
+        "missing": 10,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 23,
+        "latest": 34,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 34,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        35,
+        34
+      ],
+      "properties": {
+        "ack": 35,
+        "missing": 11,
+        "rejected": 2,
+        "duplicates": 2,
+        "skipped": 23,
+        "latest": 34,
+        "started": 1,
+        "warmup": 2,
+        "starved": 1,
+        "last_sequence": 34,
+        "pending": []
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110
+        ]
+      ],
+      "expected": [],
+      "properties": {
+        "ack": 35,
+        "missing": 11,
+        "rejected": 3,
+        "duplicates": 2,
+        "skipped": 23,
+        "latest": 34,
+        "started": 1,
+        "warmup": 2,
+        "starved": 1,
+        "last_sequence": 34,
+        "pending": []
+      }
+    },
+    {
+      "method": "resume_from_checkpoint",
+      "args": [
+        100
+      ],
+      "expected": null,
+      "properties": {
+        "ack": 100,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "skipped": 0,
+        "latest": 100,
+        "started": 0,
+        "warmup": 0,
+        "starved": 0,
+        "last_sequence": 100,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        0,
+        100,
+        100
+      ],
+      "properties": {
+        "ack": 100,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "skipped": 0,
+        "latest": 100,
+        "started": 0,
+        "warmup": 0,
+        "starved": 0,
+        "last_sequence": 100,
+        "pending": []
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          104,
+          103,
+          101,
+          103,
+          102
+        ]
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "properties": {
+        "ack": 100,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 0,
+        "warmup": 0,
+        "starved": 0,
+        "last_sequence": 100,
+        "pending": [
+          104,
+          103,
+          101,
+          102
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        0,
+        100,
+        100
+      ],
+      "properties": {
+        "ack": 100,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 0,
+        "warmup": 1,
+        "starved": 0,
+        "last_sequence": 100,
+        "pending": [
+          104,
+          103,
+          101,
+          102
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        0,
+        100,
+        100
+      ],
+      "properties": {
+        "ack": 100,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 0,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 100,
+        "pending": [
+          104,
+          103,
+          101,
+          102
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        101,
+        101
+      ],
+      "properties": {
+        "ack": 101,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 101,
+        "pending": [
+          104,
+          103,
+          102
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        102,
+        102
+      ],
+      "properties": {
+        "ack": 102,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 102,
+        "pending": [
+          104,
+          103
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        103,
+        103
+      ],
+      "properties": {
+        "ack": 103,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 103,
+        "pending": [
+          104
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        104,
+        104
+      ],
+      "properties": {
+        "ack": 104,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 104,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        105,
+        104
+      ],
+      "properties": {
+        "ack": 105,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 1,
+        "warmup": 2,
+        "starved": 1,
+        "last_sequence": 104,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        106,
+        104
+      ],
+      "properties": {
+        "ack": 106,
+        "missing": 2,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 1,
+        "warmup": 2,
+        "starved": 2,
+        "last_sequence": 104,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        107,
+        104
+      ],
+      "properties": {
+        "ack": 107,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 1,
+        "warmup": 2,
+        "starved": 3,
+        "last_sequence": 104,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        108,
+        104
+      ],
+      "properties": {
+        "ack": 108,
+        "missing": 4,
+        "rejected": 0,
+        "duplicates": 1,
+        "skipped": 0,
+        "latest": 104,
+        "started": 1,
+        "warmup": 2,
+        "starved": 4,
+        "last_sequence": 104,
+        "pending": []
+      }
+    },
+    {
+      "method": "resume_from_checkpoint",
+      "args": [
+        0
+      ],
+      "expected": null,
+      "properties": {
+        "ack": 0,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "skipped": 0,
+        "latest": 0,
+        "started": 0,
+        "warmup": 0,
+        "starved": 0,
+        "last_sequence": 0,
+        "pending": []
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        0
+      ],
+      "properties": {
+        "ack": 0,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 1,
+        "started": 0,
+        "warmup": 0,
+        "starved": 0,
+        "last_sequence": 0,
+        "pending": [
+          1
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "properties": {
+        "ack": 0,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 2,
+        "skipped": 0,
+        "latest": 1,
+        "started": 0,
+        "warmup": 1,
+        "starved": 0,
+        "last_sequence": 0,
+        "pending": [
+          1
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        0
+      ],
+      "properties": {
+        "ack": 0,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 4,
+        "skipped": 0,
+        "latest": 2,
+        "started": 0,
+        "warmup": 1,
+        "starved": 0,
+        "last_sequence": 0,
+        "pending": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "properties": {
+        "ack": 0,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 4,
+        "skipped": 0,
+        "latest": 2,
+        "started": 0,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 0,
+        "pending": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "properties": {
+        "ack": 1,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 4,
+        "skipped": 0,
+        "latest": 2,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 1,
+        "pending": [
+          2
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          3,
+          4,
+          2
+        ]
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "properties": {
+        "ack": 1,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 5,
+        "skipped": 0,
+        "latest": 4,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 1,
+        "pending": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        2,
+        2
+      ],
+      "properties": {
+        "ack": 2,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 5,
+        "skipped": 0,
+        "latest": 4,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 2,
+        "pending": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        3,
+        3
+      ],
+      "properties": {
+        "ack": 3,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 5,
+        "skipped": 0,
+        "latest": 4,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 3,
+        "pending": [
+          4
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          6,
+          5,
+          4
+        ]
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "properties": {
+        "ack": 3,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 6,
+        "skipped": 0,
+        "latest": 6,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 3,
+        "pending": [
+          4,
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        4,
+        4
+      ],
+      "properties": {
+        "ack": 4,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 6,
+        "skipped": 0,
+        "latest": 6,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 4,
+        "pending": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        5,
+        5
+      ],
+      "properties": {
+        "ack": 5,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 6,
+        "skipped": 0,
+        "latest": 6,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 5,
+        "pending": [
+          6
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          7,
+          8,
+          6
+        ]
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "properties": {
+        "ack": 5,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 7,
+        "skipped": 0,
+        "latest": 8,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 5,
+        "pending": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        6,
+        6
+      ],
+      "properties": {
+        "ack": 6,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 7,
+        "skipped": 0,
+        "latest": 8,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 6,
+        "pending": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        7,
+        7
+      ],
+      "properties": {
+        "ack": 7,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 7,
+        "skipped": 0,
+        "latest": 8,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 7,
+        "pending": [
+          8
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          10,
+          8,
+          9
+        ]
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "properties": {
+        "ack": 7,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 8,
+        "skipped": 0,
+        "latest": 10,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 7,
+        "pending": [
+          8,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        8,
+        8
+      ],
+      "properties": {
+        "ack": 8,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 8,
+        "skipped": 0,
+        "latest": 10,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 8,
+        "pending": [
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        9,
+        9
+      ],
+      "properties": {
+        "ack": 9,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 8,
+        "skipped": 0,
+        "latest": 10,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 9,
+        "pending": [
+          10
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          10,
+          12,
+          11
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 9,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 9,
+        "skipped": 0,
+        "latest": 12,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 9,
+        "pending": [
+          10,
+          12,
+          11
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        10,
+        10
+      ],
+      "properties": {
+        "ack": 10,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 9,
+        "skipped": 0,
+        "latest": 12,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 10,
+        "pending": [
+          12,
+          11
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          12,
+          11,
+          13
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 10,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 11,
+        "skipped": 0,
+        "latest": 13,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 10,
+        "pending": [
+          12,
+          11,
+          13
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        11,
+        11
+      ],
+      "properties": {
+        "ack": 11,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 11,
+        "skipped": 0,
+        "latest": 13,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 11,
+        "pending": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          12,
+          14,
+          13
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "properties": {
+        "ack": 11,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 13,
+        "skipped": 0,
+        "latest": 14,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 11,
+        "pending": [
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        12,
+        12
+      ],
+      "properties": {
+        "ack": 12,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 13,
+        "skipped": 0,
+        "latest": 14,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 12,
+        "pending": [
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          14,
+          13,
+          15
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 12,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 15,
+        "skipped": 0,
+        "latest": 15,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 12,
+        "pending": [
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        13,
+        13
+      ],
+      "properties": {
+        "ack": 13,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 15,
+        "skipped": 0,
+        "latest": 15,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 13,
+        "pending": [
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          16,
+          15,
+          14
+        ]
+      ],
+      "expected": [
+        0
+      ],
+      "properties": {
+        "ack": 13,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 17,
+        "skipped": 0,
+        "latest": 16,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 13,
+        "pending": [
+          14,
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        14,
+        14
+      ],
+      "properties": {
+        "ack": 14,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 17,
+        "skipped": 0,
+        "latest": 16,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 14,
+        "pending": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        15,
+        15
+      ],
+      "properties": {
+        "ack": 15,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 17,
+        "skipped": 0,
+        "latest": 16,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 15,
+        "pending": [
+          16
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          16,
+          18,
+          17
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 15,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 18,
+        "skipped": 0,
+        "latest": 18,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 15,
+        "pending": [
+          16,
+          18,
+          17
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        16,
+        16
+      ],
+      "properties": {
+        "ack": 16,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 18,
+        "skipped": 0,
+        "latest": 18,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 16,
+        "pending": [
+          18,
+          17
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        17,
+        17
+      ],
+      "properties": {
+        "ack": 17,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 18,
+        "skipped": 0,
+        "latest": 18,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 17,
+        "pending": [
+          18
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          18,
+          20,
+          19
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 17,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 19,
+        "skipped": 0,
+        "latest": 20,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 17,
+        "pending": [
+          18,
+          20,
+          19
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        18,
+        18
+      ],
+      "properties": {
+        "ack": 18,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 19,
+        "skipped": 0,
+        "latest": 20,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 18,
+        "pending": [
+          20,
+          19
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          20,
+          21,
+          19
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "properties": {
+        "ack": 18,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 21,
+        "skipped": 0,
+        "latest": 21,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 18,
+        "pending": [
+          20,
+          19,
+          21
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        19,
+        19
+      ],
+      "properties": {
+        "ack": 19,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 21,
+        "skipped": 0,
+        "latest": 21,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 19,
+        "pending": [
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        20,
+        20
+      ],
+      "properties": {
+        "ack": 20,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 21,
+        "skipped": 0,
+        "latest": 21,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 20,
+        "pending": [
+          21
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          21,
+          22,
+          23
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 20,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 22,
+        "skipped": 0,
+        "latest": 23,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 20,
+        "pending": [
+          21,
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        21,
+        21
+      ],
+      "properties": {
+        "ack": 21,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 22,
+        "skipped": 0,
+        "latest": 23,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 21,
+        "pending": [
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          24,
+          22,
+          23
+        ]
+      ],
+      "expected": [
+        0
+      ],
+      "properties": {
+        "ack": 21,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 24,
+        "skipped": 0,
+        "latest": 24,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 21,
+        "pending": [
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        22,
+        22
+      ],
+      "properties": {
+        "ack": 22,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 24,
+        "skipped": 0,
+        "latest": 24,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 22,
+        "pending": [
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          24,
+          23,
+          25
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 22,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 26,
+        "skipped": 0,
+        "latest": 25,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 22,
+        "pending": [
+          23,
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        23,
+        23
+      ],
+      "properties": {
+        "ack": 23,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 26,
+        "skipped": 0,
+        "latest": 25,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 23,
+        "pending": [
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          24,
+          26,
+          25
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "properties": {
+        "ack": 23,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 28,
+        "skipped": 0,
+        "latest": 26,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 23,
+        "pending": [
+          24,
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        24,
+        24
+      ],
+      "properties": {
+        "ack": 24,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 28,
+        "skipped": 0,
+        "latest": 26,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 24,
+        "pending": [
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        25,
+        25
+      ],
+      "properties": {
+        "ack": 25,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 28,
+        "skipped": 0,
+        "latest": 26,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 25,
+        "pending": [
+          26
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          27,
+          26,
+          28
+        ]
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "properties": {
+        "ack": 25,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 29,
+        "skipped": 0,
+        "latest": 28,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 25,
+        "pending": [
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        26,
+        26
+      ],
+      "properties": {
+        "ack": 26,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 29,
+        "skipped": 0,
+        "latest": 28,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 26,
+        "pending": [
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        27,
+        27
+      ],
+      "properties": {
+        "ack": 27,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 29,
+        "skipped": 0,
+        "latest": 28,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 27,
+        "pending": [
+          28
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        28,
+        28
+      ],
+      "properties": {
+        "ack": 28,
+        "missing": 0,
+        "rejected": 0,
+        "duplicates": 29,
+        "skipped": 0,
+        "latest": 28,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 28,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        29,
+        28
+      ],
+      "properties": {
+        "ack": 29,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 29,
+        "skipped": 0,
+        "latest": 28,
+        "started": 1,
+        "warmup": 2,
+        "starved": 1,
+        "last_sequence": 28,
+        "pending": []
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          32,
+          31,
+          30
+        ]
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 29,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 29,
+        "skipped": 0,
+        "latest": 32,
+        "started": 1,
+        "warmup": 2,
+        "starved": 1,
+        "last_sequence": 28,
+        "pending": [
+          32,
+          31,
+          30
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        30,
+        30
+      ],
+      "properties": {
+        "ack": 30,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 29,
+        "skipped": 0,
+        "latest": 32,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 30,
+        "pending": [
+          32,
+          31
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        31,
+        31
+      ],
+      "properties": {
+        "ack": 31,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 29,
+        "skipped": 0,
+        "latest": 32,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 31,
+        "pending": [
+          32
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          34,
+          32,
+          33
+        ]
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "properties": {
+        "ack": 31,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 30,
+        "skipped": 0,
+        "latest": 34,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 31,
+        "pending": [
+          32,
+          34,
+          33
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        32,
+        32
+      ],
+      "properties": {
+        "ack": 32,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 30,
+        "skipped": 0,
+        "latest": 34,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 32,
+        "pending": [
+          34,
+          33
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          33,
+          34,
+          35
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 32,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 32,
+        "skipped": 0,
+        "latest": 35,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 32,
+        "pending": [
+          34,
+          33,
+          35
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        33,
+        33
+      ],
+      "properties": {
+        "ack": 33,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 32,
+        "skipped": 0,
+        "latest": 35,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 33,
+        "pending": [
+          34,
+          35
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        34,
+        34
+      ],
+      "properties": {
+        "ack": 34,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 32,
+        "skipped": 0,
+        "latest": 35,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 34,
+        "pending": [
+          35
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          35,
+          36,
+          37
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 34,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 33,
+        "skipped": 0,
+        "latest": 37,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 34,
+        "pending": [
+          35,
+          36,
+          37
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        35,
+        35
+      ],
+      "properties": {
+        "ack": 35,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 33,
+        "skipped": 0,
+        "latest": 37,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 35,
+        "pending": [
+          36,
+          37
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          36,
+          38,
+          37
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "properties": {
+        "ack": 35,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 35,
+        "skipped": 0,
+        "latest": 38,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 35,
+        "pending": [
+          36,
+          37,
+          38
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        36,
+        36
+      ],
+      "properties": {
+        "ack": 36,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 35,
+        "skipped": 0,
+        "latest": 38,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 36,
+        "pending": [
+          37,
+          38
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          37,
+          38,
+          39
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 36,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 37,
+        "skipped": 0,
+        "latest": 39,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 36,
+        "pending": [
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        37,
+        37
+      ],
+      "properties": {
+        "ack": 37,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 37,
+        "skipped": 0,
+        "latest": 39,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 37,
+        "pending": [
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          39,
+          40,
+          38
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "properties": {
+        "ack": 37,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 39,
+        "skipped": 0,
+        "latest": 40,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 37,
+        "pending": [
+          38,
+          39,
+          40
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        38,
+        38
+      ],
+      "properties": {
+        "ack": 38,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 39,
+        "skipped": 0,
+        "latest": 40,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 38,
+        "pending": [
+          39,
+          40
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          40,
+          39,
+          41
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 38,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 41,
+        "skipped": 0,
+        "latest": 41,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 38,
+        "pending": [
+          39,
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        39,
+        39
+      ],
+      "properties": {
+        "ack": 39,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 41,
+        "skipped": 0,
+        "latest": 41,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 39,
+        "pending": [
+          40,
+          41
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          40,
+          41,
+          42
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 39,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 43,
+        "skipped": 0,
+        "latest": 42,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 39,
+        "pending": [
+          40,
+          41,
+          42
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        40,
+        40
+      ],
+      "properties": {
+        "ack": 40,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 43,
+        "skipped": 0,
+        "latest": 42,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 40,
+        "pending": [
+          41,
+          42
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          41,
+          42,
+          43
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 40,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 45,
+        "skipped": 0,
+        "latest": 43,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 40,
+        "pending": [
+          41,
+          42,
+          43
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        41,
+        41
+      ],
+      "properties": {
+        "ack": 41,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 45,
+        "skipped": 0,
+        "latest": 43,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 41,
+        "pending": [
+          42,
+          43
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          44,
+          43,
+          42
+        ]
+      ],
+      "expected": [
+        0
+      ],
+      "properties": {
+        "ack": 41,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 47,
+        "skipped": 0,
+        "latest": 44,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 41,
+        "pending": [
+          42,
+          43,
+          44
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        42,
+        42
+      ],
+      "properties": {
+        "ack": 42,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 47,
+        "skipped": 0,
+        "latest": 44,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 42,
+        "pending": [
+          43,
+          44
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          43,
+          45,
+          44
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "properties": {
+        "ack": 42,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 49,
+        "skipped": 0,
+        "latest": 45,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 42,
+        "pending": [
+          43,
+          44,
+          45
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        43,
+        43
+      ],
+      "properties": {
+        "ack": 43,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 49,
+        "skipped": 0,
+        "latest": 45,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 43,
+        "pending": [
+          44,
+          45
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          46,
+          44,
+          45
+        ]
+      ],
+      "expected": [
+        0
+      ],
+      "properties": {
+        "ack": 43,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 51,
+        "skipped": 0,
+        "latest": 46,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 43,
+        "pending": [
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        44,
+        44
+      ],
+      "properties": {
+        "ack": 44,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 51,
+        "skipped": 0,
+        "latest": 46,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 44,
+        "pending": [
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          45,
+          46,
+          47
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 44,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 53,
+        "skipped": 0,
+        "latest": 47,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 44,
+        "pending": [
+          45,
+          46,
+          47
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        45,
+        45
+      ],
+      "properties": {
+        "ack": 45,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 53,
+        "skipped": 0,
+        "latest": 47,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 45,
+        "pending": [
+          46,
+          47
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          46,
+          47,
+          48
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 45,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 55,
+        "skipped": 0,
+        "latest": 48,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 45,
+        "pending": [
+          46,
+          47,
+          48
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        46,
+        46
+      ],
+      "properties": {
+        "ack": 46,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 55,
+        "skipped": 0,
+        "latest": 48,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 46,
+        "pending": [
+          47,
+          48
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        47,
+        47
+      ],
+      "properties": {
+        "ack": 47,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 55,
+        "skipped": 0,
+        "latest": 48,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 47,
+        "pending": [
+          48
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        48,
+        48
+      ],
+      "properties": {
+        "ack": 48,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 55,
+        "skipped": 0,
+        "latest": 48,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 48,
+        "pending": []
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          49,
+          50,
+          51
+        ]
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 48,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 55,
+        "skipped": 0,
+        "latest": 51,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 48,
+        "pending": [
+          49,
+          50,
+          51
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        49,
+        49
+      ],
+      "properties": {
+        "ack": 49,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 55,
+        "skipped": 0,
+        "latest": 51,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 49,
+        "pending": [
+          50,
+          51
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        50,
+        50
+      ],
+      "properties": {
+        "ack": 50,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 55,
+        "skipped": 0,
+        "latest": 51,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 50,
+        "pending": [
+          51
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          53,
+          51,
+          52
+        ]
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "properties": {
+        "ack": 50,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 56,
+        "skipped": 0,
+        "latest": 53,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 50,
+        "pending": [
+          51,
+          53,
+          52
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        51,
+        51
+      ],
+      "properties": {
+        "ack": 51,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 56,
+        "skipped": 0,
+        "latest": 53,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 51,
+        "pending": [
+          53,
+          52
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          52,
+          53,
+          54
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 51,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 58,
+        "skipped": 0,
+        "latest": 54,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 51,
+        "pending": [
+          53,
+          52,
+          54
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        52,
+        52
+      ],
+      "properties": {
+        "ack": 52,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 58,
+        "skipped": 0,
+        "latest": 54,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 52,
+        "pending": [
+          53,
+          54
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        53,
+        53
+      ],
+      "properties": {
+        "ack": 53,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 58,
+        "skipped": 0,
+        "latest": 54,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 53,
+        "pending": [
+          54
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          56,
+          55,
+          54
+        ]
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "properties": {
+        "ack": 53,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 59,
+        "skipped": 0,
+        "latest": 56,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 53,
+        "pending": [
+          54,
+          56,
+          55
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        54,
+        54
+      ],
+      "properties": {
+        "ack": 54,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 59,
+        "skipped": 0,
+        "latest": 56,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 54,
+        "pending": [
+          56,
+          55
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        55,
+        55
+      ],
+      "properties": {
+        "ack": 55,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 59,
+        "skipped": 0,
+        "latest": 56,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 55,
+        "pending": [
+          56
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          56,
+          57,
+          58
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 55,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 60,
+        "skipped": 0,
+        "latest": 58,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 55,
+        "pending": [
+          56,
+          57,
+          58
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        56,
+        56
+      ],
+      "properties": {
+        "ack": 56,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 60,
+        "skipped": 0,
+        "latest": 58,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 56,
+        "pending": [
+          57,
+          58
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        57,
+        57
+      ],
+      "properties": {
+        "ack": 57,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 60,
+        "skipped": 0,
+        "latest": 58,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 57,
+        "pending": [
+          58
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        58,
+        58
+      ],
+      "properties": {
+        "ack": 58,
+        "missing": 1,
+        "rejected": 0,
+        "duplicates": 60,
+        "skipped": 0,
+        "latest": 58,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 58,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        59,
+        58
+      ],
+      "properties": {
+        "ack": 59,
+        "missing": 2,
+        "rejected": 0,
+        "duplicates": 60,
+        "skipped": 0,
+        "latest": 58,
+        "started": 1,
+        "warmup": 2,
+        "starved": 1,
+        "last_sequence": 58,
+        "pending": []
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        2,
+        60,
+        58
+      ],
+      "properties": {
+        "ack": 60,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 60,
+        "skipped": 0,
+        "latest": 58,
+        "started": 1,
+        "warmup": 2,
+        "starved": 2,
+        "last_sequence": 58,
+        "pending": []
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          62,
+          61,
+          63
+        ]
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 60,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 60,
+        "skipped": 0,
+        "latest": 63,
+        "started": 1,
+        "warmup": 2,
+        "starved": 2,
+        "last_sequence": 58,
+        "pending": [
+          62,
+          61,
+          63
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        61,
+        61
+      ],
+      "properties": {
+        "ack": 61,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 60,
+        "skipped": 0,
+        "latest": 63,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 61,
+        "pending": [
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          62,
+          64,
+          63
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "properties": {
+        "ack": 61,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 62,
+        "skipped": 0,
+        "latest": 64,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 61,
+        "pending": [
+          62,
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        62,
+        62
+      ],
+      "properties": {
+        "ack": 62,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 62,
+        "skipped": 0,
+        "latest": 64,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 62,
+        "pending": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          64,
+          65,
+          63
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "properties": {
+        "ack": 62,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 64,
+        "skipped": 0,
+        "latest": 65,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 62,
+        "pending": [
+          63,
+          64,
+          65
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        63,
+        63
+      ],
+      "properties": {
+        "ack": 63,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 64,
+        "skipped": 0,
+        "latest": 65,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 63,
+        "pending": [
+          64,
+          65
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          65,
+          64,
+          66
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "properties": {
+        "ack": 63,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 66,
+        "skipped": 0,
+        "latest": 66,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 63,
+        "pending": [
+          64,
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        64,
+        64
+      ],
+      "properties": {
+        "ack": 64,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 66,
+        "skipped": 0,
+        "latest": 66,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 64,
+        "pending": [
+          65,
+          66
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        65,
+        65
+      ],
+      "properties": {
+        "ack": 65,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 66,
+        "skipped": 0,
+        "latest": 66,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 65,
+        "pending": [
+          66
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          66,
+          68,
+          67
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 65,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 67,
+        "skipped": 0,
+        "latest": 68,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 65,
+        "pending": [
+          66,
+          68,
+          67
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        66,
+        66
+      ],
+      "properties": {
+        "ack": 66,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 67,
+        "skipped": 0,
+        "latest": 68,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 66,
+        "pending": [
+          68,
+          67
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          68,
+          69,
+          67
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "properties": {
+        "ack": 66,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 69,
+        "skipped": 0,
+        "latest": 69,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 66,
+        "pending": [
+          68,
+          67,
+          69
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        67,
+        67
+      ],
+      "properties": {
+        "ack": 67,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 69,
+        "skipped": 0,
+        "latest": 69,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 67,
+        "pending": [
+          68,
+          69
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          69,
+          70,
+          68
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "properties": {
+        "ack": 67,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 71,
+        "skipped": 0,
+        "latest": 70,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 67,
+        "pending": [
+          68,
+          69,
+          70
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        68,
+        68
+      ],
+      "properties": {
+        "ack": 68,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 71,
+        "skipped": 0,
+        "latest": 70,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 68,
+        "pending": [
+          69,
+          70
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        69,
+        69
+      ],
+      "properties": {
+        "ack": 69,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 71,
+        "skipped": 0,
+        "latest": 70,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 69,
+        "pending": [
+          70
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          72,
+          71,
+          70
+        ]
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "properties": {
+        "ack": 69,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 72,
+        "skipped": 0,
+        "latest": 72,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 69,
+        "pending": [
+          70,
+          72,
+          71
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        70,
+        70
+      ],
+      "properties": {
+        "ack": 70,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 72,
+        "skipped": 0,
+        "latest": 72,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 70,
+        "pending": [
+          72,
+          71
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        71,
+        71
+      ],
+      "properties": {
+        "ack": 71,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 72,
+        "skipped": 0,
+        "latest": 72,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 71,
+        "pending": [
+          72
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          74,
+          72,
+          73
+        ]
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "properties": {
+        "ack": 71,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 73,
+        "skipped": 0,
+        "latest": 74,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 71,
+        "pending": [
+          72,
+          74,
+          73
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        72,
+        72
+      ],
+      "properties": {
+        "ack": 72,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 73,
+        "skipped": 0,
+        "latest": 74,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 72,
+        "pending": [
+          74,
+          73
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        73,
+        73
+      ],
+      "properties": {
+        "ack": 73,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 73,
+        "skipped": 0,
+        "latest": 74,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 73,
+        "pending": [
+          74
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        74,
+        74
+      ],
+      "properties": {
+        "ack": 74,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 73,
+        "skipped": 0,
+        "latest": 74,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 74,
+        "pending": []
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          76,
+          77,
+          75
+        ]
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "properties": {
+        "ack": 74,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 73,
+        "skipped": 0,
+        "latest": 77,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 74,
+        "pending": [
+          76,
+          77,
+          75
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        75,
+        75
+      ],
+      "properties": {
+        "ack": 75,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 73,
+        "skipped": 0,
+        "latest": 77,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 75,
+        "pending": [
+          76,
+          77
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          78,
+          76,
+          77
+        ]
+      ],
+      "expected": [
+        0
+      ],
+      "properties": {
+        "ack": 75,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 75,
+        "skipped": 0,
+        "latest": 78,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 75,
+        "pending": [
+          76,
+          77,
+          78
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        76,
+        76
+      ],
+      "properties": {
+        "ack": 76,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 75,
+        "skipped": 0,
+        "latest": 78,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 76,
+        "pending": [
+          77,
+          78
+        ]
+      }
+    },
+    {
+      "method": "submit_batch",
+      "args": [
+        [
+          79,
+          78,
+          77
+        ]
+      ],
+      "expected": [
+        0
+      ],
+      "properties": {
+        "ack": 76,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 77,
+        "skipped": 0,
+        "latest": 79,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 76,
+        "pending": [
+          77,
+          78,
+          79
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        77,
+        77
+      ],
+      "properties": {
+        "ack": 77,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 77,
+        "skipped": 0,
+        "latest": 79,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 77,
+        "pending": [
+          78,
+          79
+        ]
+      }
+    },
+    {
+      "method": "consume",
+      "args": [],
+      "expected": [
+        1,
+        78,
+        78
+      ],
+      "properties": {
+        "ack": 78,
+        "missing": 3,
+        "rejected": 0,
+        "duplicates": 77,
+        "skipped": 0,
+        "latest": 79,
+        "started": 1,
+        "warmup": 2,
+        "starved": 0,
+        "last_sequence": 78,
+        "pending": [
+          79
+        ]
+      }
+    }
+  ],
+  "client_history": [
+    {
+      "method": "append_sequence",
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        2
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        3
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        4
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        5
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        6
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        7
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        8
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        9
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        10
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        11
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        12
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        13
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        14
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        15
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        16
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        17
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        18
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        19
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        20
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        21
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        22
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        23
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        24
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        25
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        26
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        27
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        28
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        29
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        30
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        31
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        32
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        33
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        34
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        35
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        36
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        37
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        38
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        39
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        40
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        41
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        42
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        43
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        44
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        45
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        46
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        47
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        48
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        49
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        50
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        51
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        52
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        53
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        54
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        55
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        56
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        57
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        58
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        59
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        60
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        61
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        62
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        63
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        64
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        65
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        66
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        67
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        68
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        69
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        70
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        71
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        72
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        73
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        74
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        75
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        76
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        77
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        78
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        79
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        80
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        81
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        82
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        83
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        84
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        85
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        86
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        87
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        88
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        89
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        90
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        91
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        92
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        93
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        94
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        95
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        96
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        97
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        98
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        99
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        100
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        101
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        102
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        103
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        104
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        105
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        106
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        107
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        108
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        109
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        110
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        111
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        112
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        113
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        114
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        115
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        116
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        117
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        118
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        119
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        120
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        121
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        122
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        123
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        124
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        125
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        126
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        127
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        128
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        129
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        130
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        131
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        132
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        133
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        134
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        135
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        136
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        137
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        138
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        139
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        140
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        141
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        142
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        143
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        144
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        145
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        146
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        147
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        148
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        149
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        150
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        151
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        152
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        153
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        154
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        155
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        156
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        157
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        158
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        159
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        160
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        161
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        162
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        163
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        164
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        165
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        166
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        167
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        168
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        169
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        170
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        171
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        172
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        173
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        174
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        175
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        176
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        177
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        178
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        179
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        180
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        181
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        182
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        183
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        184
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        185
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        186
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        187
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        188
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        189
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        190
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        191
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        192
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        193
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        194
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        195
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        196
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        197
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        198
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        199
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        200
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        201
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        202
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        203
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        204
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        205
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        206
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        207
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        208
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        209
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        210
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        211
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        212
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        213
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        214
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        215
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        216
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        217
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        218
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        219
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        220
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        221
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        222
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        223
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        224
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        225
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        226
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        227
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        228
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        229
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        230
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        231
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        232
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        233
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        234
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        235
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        236
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        237
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        238
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        239
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        240
+      ],
+      "expected": 1
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        241
+      ],
+      "expected": 1
+    },
+    {
+      "method": "needs_resync",
+      "args": [
+        0
+      ],
+      "expected": 1,
+      "properties": {
+        "dropped_through": 1,
+        "dropped_history": 1
+      }
+    },
+    {
+      "method": "needs_resync",
+      "args": [
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "method": "acknowledge",
+      "args": [
+        240
+      ],
+      "expected": null,
+      "properties": {
+        "pending": [
+          241
+        ],
+        "last_ack": 240
+      }
+    },
+    {
+      "method": "batch_indices",
+      "args": [],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        240
+      ],
+      "expected": 0
+    },
+    {
+      "method": "resume_from_checkpoint",
+      "args": [
+        500
+      ],
+      "expected": null,
+      "properties": {
+        "pending": [],
+        "last_ack": 500
+      }
+    },
+    {
+      "method": "append_sequence",
+      "args": [
+        501
+      ],
+      "expected": 1
+    },
+    {
+      "method": "needs_resync",
+      "args": [
+        500
+      ],
+      "expected": 0
+    }
+  ],
+  "rewind_plan": [
+    {
+      "method": "sample_ticks",
+      "args": [
+        [],
+        1000
+      ],
+      "expected": []
+    },
+    {
+      "method": "sample_ticks",
+      "args": [
+        [
+          10,
+          11,
+          13
+        ],
+        9999
+      ],
+      "expected": []
+    },
+    {
+      "method": "sample_ticks",
+      "args": [
+        [
+          10,
+          11,
+          13
+        ],
+        10000
+      ],
+      "expected": [
+        10,
+        10
+      ]
+    },
+    {
+      "method": "sample_ticks",
+      "args": [
+        [
+          10,
+          11,
+          13
+        ],
+        10500
+      ],
+      "expected": [
+        10,
+        11
+      ]
+    },
+    {
+      "method": "sample_ticks",
+      "args": [
+        [
+          10,
+          11,
+          13
+        ],
+        11500
+      ],
+      "expected": []
+    },
+    {
+      "method": "sample_ticks",
+      "args": [
+        [
+          10,
+          11,
+          13
+        ],
+        12500
+      ],
+      "expected": []
+    },
+    {
+      "method": "sample_ticks",
+      "args": [
+        [
+          10,
+          11,
+          13
+        ],
+        13000
+      ],
+      "expected": [
+        13,
+        13
+      ]
+    },
+    {
+      "method": "sample_ticks",
+      "args": [
+        [
+          10,
+          11,
+          13
+        ],
+        13001
+      ],
+      "expected": []
+    }
+  ],
+  "snapshot_clock": [
+    {
+      "method": "advance",
+      "args": [
+        0,
+        0.1,
+        10,
+        0.5
+      ],
+      "expected": -1
+    },
+    {
+      "method": "observe",
+      "args": [
+        10,
+        1000,
+        10
+      ],
+      "expected": 1
+    },
+    {
+      "method": "observe",
+      "args": [
+        10,
+        1001,
+        10
+      ],
+      "expected": 0
+    },
+    {
+      "method": "advance",
+      "args": [
+        1000,
+        0.1,
+        10,
+        0.5
+      ],
+      "expected": 4,
+      "properties": {
+        "delay_ticks": 6
+      }
+    },
+    {
+      "method": "observe",
+      "args": [
+        12,
+        1400,
+        10
+      ],
+      "expected": 1,
+      "properties": {
+        "jitter_ticks": 0.2
+      }
+    },
+    {
+      "method": "advance",
+      "args": [
+        1400,
+        0.1,
+        10,
+        0.5
+      ],
+      "expected": 5.144,
+      "properties": {
+        "delay_ticks": 6.2
+      }
+    },
+    {
+      "method": "observe",
+      "args": [
+        13,
+        1300,
+        10
+      ],
+      "expected": 0
+    },
+    {
+      "method": "observe",
+      "args": [
+        11,
+        1500,
+        10
+      ],
+      "expected": 0
+    }
+  ]
+}

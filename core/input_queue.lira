@@ -1,0 +1,17 @@
+module input_queue
+
+define export class InputQueue
+  define property ack: number = 0
+  define property duplicates: number = 0
+  define property rejected: number = 0
+  define method submit_sequence(sequence: number, already_pending: number) -> number
+    if sequence <= this.ack
+      set this.duplicates = this.duplicates + 1
+      return 0
+    if already_pending == 1
+      set this.duplicates = this.duplicates + 1
+      return 0
+    if sequence > this.ack + 120
+      set this.rejected = this.rejected + 1
+      return 0
+    return 1

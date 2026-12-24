@@ -1,0 +1,142 @@
+{
+  "version": 2,
+  "ir": {
+    "module": {
+      "id": "mod_player",
+      "op": "module",
+      "name": "player"
+    },
+    "body": [
+      {
+        "id": "decl_PlayerEntity",
+        "op": "define",
+        "kind": "class",
+        "name": "PlayerEntity",
+        "modifiers": {
+          "export": true
+        },
+        "extends": null,
+        "implements": [],
+        "members": [
+          {
+            "id": "decl_generation",
+            "op": "define",
+            "kind": "property",
+            "name": "generation",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_teleport_id",
+            "op": "define",
+            "kind": "property",
+            "name": "teleport_id",
+            "modifiers": {},
+            "type": "number",
+            "init": {
+              "kind": "literal",
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "id": "decl_matches_identity",
+            "op": "define",
+            "kind": "method",
+            "name": "matches_identity",
+            "modifiers": {},
+            "params": [
+              {
+                "name": "generation",
+                "type": "number"
+              },
+              {
+                "name": "teleport_id",
+                "type": "number"
+              }
+            ],
+            "returns": "number",
+            "body": [
+              {
+                "id": "stmt_1",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "!=",
+                  "left": {
+                    "kind": "ref",
+                    "name": "generation"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "generation"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_2",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_3",
+                "op": "if",
+                "condition": {
+                  "kind": "binary",
+                  "op": "!=",
+                  "left": {
+                    "kind": "ref",
+                    "name": "teleport_id"
+                  },
+                  "right": {
+                    "kind": "member",
+                    "parts": [
+                      "this",
+                      "teleport_id"
+                    ]
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stmt_4",
+                    "op": "return",
+                    "value": {
+                      "kind": "literal",
+                      "type": "number",
+                      "value": 0
+                    }
+                  }
+                ],
+                "else": null
+              },
+              {
+                "id": "stmt_5",
+                "op": "return",
+                "value": {
+                  "kind": "literal",
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"summary":"Retains input sequence numbers until authority acknowledgement.","methods":{"append_frame":"Append a validated sequence and evict the oldest entry at capacity.","acknowledge":"Ignore stale ACKs and remove the confirmed prefix.","batch_indices":"Select oldest, optional future bridge, and newest unconfirmed entries.","reset_values":"Clear history and counters."}}

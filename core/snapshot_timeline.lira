@@ -1,0 +1,50 @@
+module snapshot_timeline
+
+define export class SnapshotTimeline
+  define property ticks: list[number] = list()
+  define property capacity: number = 90
+
+  define method insert_tick(tick: number) -> number
+    if tick < 0
+      return 0
+    if call this.ticks.includes(tick)
+      return 0
+    define variable next_ticks: list[number] = list()
+    define variable inserted: number = 0
+    define variable i: number = 0
+    while i < this.ticks.length
+      if inserted == 0
+        if tick < this.ticks[i]
+          call append(next_ticks, tick)
+          assign inserted = 1
+      call append(next_ticks, this.ticks[i])
+      assign i = i + 1
+    if inserted == 0
+      call append(next_ticks, tick)
+    define variable limit: number = this.capacity
+    if limit < 2
+      assign limit = 2
+    if next_ticks.length > limit
+      assign next_ticks = call next_ticks.slice(next_ticks.length - limit)
+    set this.ticks = next_ticks
+    return 1
+
+  define method bracket(render_tick_milli: number) -> list[number]
+    define variable result: list[number] = list()
+    if this.ticks.length == 0
+      return result
+    define variable lower: number = this.ticks[0]
+    define variable i: number = 0
+    while i < this.ticks.length
+      define variable tick: number = this.ticks[i]
+      if tick * 1000 >= render_tick_milli
+        if tick * 1000 == render_tick_milli
+          assign lower = tick
+        call append(result, lower)
+        call append(result, tick)
+        return result
+      assign lower = tick
+      assign i = i + 1
+    call append(result, lower)
+    call append(result, lower)
+    return result
