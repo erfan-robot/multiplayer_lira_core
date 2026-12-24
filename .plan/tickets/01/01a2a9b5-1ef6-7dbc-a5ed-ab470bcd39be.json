@@ -5,7 +5,7 @@
   "title": "Draft a versioned cross-engine packet schema and golden cases",
   "kind": "task",
   "description": "Use the payload inventory to propose a small versioned wire contract including bounds, endianness and malformed packet cases. Compare alternatives and request design review before implementation.",
-  "status": "in_planning",
+  "status": "todo",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -23,6 +23,10 @@
     {
       "text": "Open design decisions explicitly presented for review",
       "met": false
+    },
+    {
+      "text": "Draft is grounded in docs/payload-inventory.md and clearly separates engine-specific data",
+      "met": false
     }
   ],
   "size": "s",
@@ -31,5 +35,5 @@
     "REQUIREMENTS.md"
   ],
   "createdAt": "2026-12-24T20:19:09.174Z",
-  "updatedAt": "2026-12-24T20:19:09.174Z"
+  "updatedAt": "2026-12-24T20:43:30.418Z"
 }

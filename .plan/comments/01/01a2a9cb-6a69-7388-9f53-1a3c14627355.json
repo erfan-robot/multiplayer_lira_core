@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9cb-6a69-7388-9f53-1a3c14627355",
+  "ticketId": "01a2a9b5-1e78-700b-a449-a5672ad710d7",
+  "body": "Documented the existing TS and Godot payloads, portable sequence/ACK constraints, Godot 29-byte input codec, 45-byte reference checkpoint, keyframe/delta paths and explicit cross-engine open questions. No code change.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T20:43:30.281Z"
+}
