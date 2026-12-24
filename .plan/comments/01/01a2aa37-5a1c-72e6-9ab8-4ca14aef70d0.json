@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa37-5a1c-72e6-9ab8-4ca14aef70d0",
+  "ticketId": "01a2a9b5-1cf4-774d-9e98-80cd7207e6e2",
+  "body": "Starting isolated fresh Deno-only dependency probe at current main; no runtime changes. Record timeout or actual diagnostic if installation cannot finish.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:41:23.997Z"
+}

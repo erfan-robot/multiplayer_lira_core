@@ -5,7 +5,7 @@
   "title": "Probe a fresh Deno-only Babylon dependency install",
   "kind": "task",
   "description": "From a disposable checkout, run deno task babylon:setup against the existing pinned dependencies; capture the Deno version, command outcome and any resolver or network diagnostic. Do not change runtime code or bypass network restrictions.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -28,5 +28,10 @@
     "REQUIREMENTS.md"
   ],
   "createdAt": "2026-12-24T20:19:08.660Z",
-  "updatedAt": "2026-12-24T20:19:08.660Z"
+  "updatedAt": "2026-12-24T22:41:23.851Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T22:41:23.813Z",
+    "expiresAt": "2026-12-24T23:41:23.813Z"
+  }
 }
