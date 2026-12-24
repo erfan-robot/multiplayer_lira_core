@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9b5-1d6b-79cd-9abd-5d6d5e7838fb",
+  "number": 13,
+  "title": "Review and commit Babylon Deno lockfile",
+  "kind": "task",
+  "description": "After a successful Deno install, review the generated lockfile for expected pinned Babylon, Havok and Vite resolution, portability and absence of private data. Commit only the required lock metadata.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-db16-7c5c-98b2-8c4a47e6c01a",
+  "why": "A checked-in lockfile makes the transitive dependency graph repeatable.",
+  "acceptance": [
+    {
+      "text": "Lockfile comes from successful Deno install",
+      "met": false
+    },
+    {
+      "text": "Expected versions and portability reviewed",
+      "met": false
+    },
+    {
+      "text": "No build artifacts or local credentials tracked",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "games/babylon/deno.json",
+    "REQUIREMENTS.md"
+  ],
+  "createdAt": "2026-12-24T20:19:08.779Z",
+  "updatedAt": "2026-12-24T20:19:08.779Z"
+}

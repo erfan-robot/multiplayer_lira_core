@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9b5-1df1-74c2-8316-0648d40cdcac",
+  "number": 14,
+  "title": "Verify native Havok and Vite build with the locked Deno dependencies",
+  "kind": "task",
+  "description": "Use a fresh checkout with the reviewed lockfile; run Deno-native verification and record exact pass/fail results. Keep earlier unlocked successful run as separate evidence.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-db16-7c5c-98b2-8c4a47e6c01a",
+  "why": "A lockfile is only useful when the same dependency versions actually run.",
+  "acceptance": [
+    {
+      "text": "Fresh Deno-only install using the reviewed lock",
+      "met": false
+    },
+    {
+      "text": "Native Havok smoke and production build tested",
+      "met": false
+    },
+    {
+      "text": "Actual results recorded in Git",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "games/babylon/INTEGRATION.md",
+    "LOCAL-VERIFICATION.md"
+  ],
+  "createdAt": "2026-12-24T20:19:08.913Z",
+  "updatedAt": "2026-12-24T20:19:08.913Z"
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9b5-2005-79fb-9f4e-2dc8ff2c4cb2",
+  "ticketId": "01a2a9a1-dd9c-711b-8473-512f401f796f",
+  "body": "Split initial design work into MIM-15 (inventory) and MIM-16 (draft schema/golden cases); implementation requires review of the wire contract.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T20:19:09.445Z"
+}

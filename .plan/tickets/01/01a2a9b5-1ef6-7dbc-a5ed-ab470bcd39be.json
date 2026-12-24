@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9b5-1ef6-7dbc-a5ed-ab470bcd39be",
+  "number": 16,
+  "title": "Draft a versioned cross-engine packet schema and golden cases",
+  "kind": "task",
+  "description": "Use the payload inventory to propose a small versioned wire contract including bounds, endianness and malformed packet cases. Compare alternatives and request design review before implementation.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-dd9c-711b-8473-512f401f796f",
+  "why": "Both native transports need the same unambiguous wire contract.",
+  "acceptance": [
+    {
+      "text": "Draft schema and rationale recorded",
+      "met": false
+    },
+    {
+      "text": "Golden examples and malformed cases specified",
+      "met": false
+    },
+    {
+      "text": "Open design decisions explicitly presented for review",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "REQUIREMENTS.md"
+  ],
+  "createdAt": "2026-12-24T20:19:09.174Z",
+  "updatedAt": "2026-12-24T20:19:09.174Z"
+}

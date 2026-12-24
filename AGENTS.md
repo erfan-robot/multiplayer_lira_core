@@ -18,3 +18,7 @@
 - Record significant decisions, blockers, test results and handoffs in the ticket before ending work. Check acceptance only when verified; use `deno task plan done MIM-N --agent NAME --note "..." --verified "..."` with the actual results. Do not mark unexecuted tests as passing.
 - Use Plantool commands instead of editing `.plan/` records by hand. Validate the plan (`deno task plan validate` and `deno task plan check`) and commit plan changes with relevant work. Preserve other contributors' changes; no force pushes, automatic merges or unapproved public disclosure.
 - Store no credentials, private notes or local runtime state in the public Git repository. The plan is shared project context, not a grant of permissions.
+
+## Incremental development cycles
+- Follow [WORKFLOW.md](WORKFLOW.md) for decomposition, claims, validation, publication and handoffs. Work on one small, ready leaf at a time; split large work into bounded children before editing code.
+- Treat a completed investigation separately from a successful prerequisite. Only unlock dependent implementation if its acceptance evidence is actually satisfied. Keep plans and reported results in Git, with no automatic merges or unapproved risky changes.

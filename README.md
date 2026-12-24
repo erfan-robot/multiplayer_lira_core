@@ -4,7 +4,7 @@ One Lira multiplayer core, generated TypeScript and GDScript. Each engine has it
 
 ## Shared project plan (Plantool)
 
-The shared plan is versioned in [`.plan/`](.plan/) and complements [REQUIREMENTS.md](REQUIREMENTS.md) and [LOCAL-VERIFICATION.md](LOCAL-VERIFICATION.md). It records goals, tickets, decisions, dependencies, acceptance criteria and actual test evidence. Use Deno 2; no separate Node.js installation or global npm CLI is needed.
+The shared plan is versioned in [`.plan/`](.plan/). The [incremental development workflow](WORKFLOW.md) describes how work is split, claimed, tested and handed off. The plan complements [REQUIREMENTS.md](REQUIREMENTS.md) and [LOCAL-VERIFICATION.md](LOCAL-VERIFICATION.md). It records goals, tickets, decisions, dependencies, acceptance criteria and actual test evidence. Use Deno 2; no separate Node.js installation or global npm CLI is needed.
 
 From the repository root, install the pinned planning tool once and open the plan:
 

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9b5-1f86-701b-b7df-ad4318e06075",
+  "ticketId": "01a2a9a1-db16-7c5c-98b2-8c4a47e6c01a",
+  "body": "Split into MIM-12 (probe), MIM-13 (lockfile) and MIM-14 (verify locked dependencies). A resolver failure is recorded as a blocker, not as successful installation. Subsequent tasks remain in planning until prerequisite evidence exists.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T20:19:09.318Z"
+}

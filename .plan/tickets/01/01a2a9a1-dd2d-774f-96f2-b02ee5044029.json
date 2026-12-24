@@ -5,9 +5,11 @@
   "title": "Real cross-engine transport and authoritative recovery",
   "kind": "feature",
   "description": "Move beyond the seeded in-process transport lab toward a verified packet protocol and independent Godot/Babylon network peers using native physics and authoritative recovery.",
-  "status": "in_planning",
+  "status": "todo",
   "priority": "high",
-  "labels": [],
+  "labels": [
+    "design-only"
+  ],
   "properties": {},
   "parentId": null,
   "why": "The current demo exercises scheduling and simulated loss, not an interoperable real network protocol.",
@@ -31,5 +33,5 @@
     "games/babylon/INTEGRATION.md"
   ],
   "createdAt": "2026-12-24T19:58:07.149Z",
-  "updatedAt": "2026-12-24T19:58:07.149Z"
+  "updatedAt": "2026-12-24T20:19:42.764Z"
 }

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9b5-1e78-700b-a449-a5672ad710d7",
+  "number": 15,
+  "title": "Inventory current input and snapshot payload contracts",
+  "kind": "task",
+  "description": "Read the existing Lira core and both native integration adapters. Document current fields, integer domains, native-only values and gaps; no protocol or engine behavior changes.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-dd9c-711b-8473-512f401f796f",
+  "why": "Ground the packet schema in actual current inputs and outputs instead of inventing fields.",
+  "acceptance": [
+    {
+      "text": "Existing input and snapshot fields listed with exact source paths",
+      "met": false
+    },
+    {
+      "text": "Known numeric and native representation constraints listed",
+      "met": false
+    },
+    {
+      "text": "Open questions clearly separated from confirmed behavior",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "REQUIREMENTS.md",
+    "games/babylon/src/contracts.ts",
+    "adapters/typescript/input_ports.ts"
+  ],
+  "createdAt": "2026-12-24T20:19:09.048Z",
+  "updatedAt": "2026-12-24T20:19:09.048Z"
+}

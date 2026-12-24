@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9b5-1cf4-774d-9e98-80cd7207e6e2",
+  "number": 12,
+  "title": "Probe a fresh Deno-only Babylon dependency install",
+  "kind": "task",
+  "description": "From a disposable checkout, run deno task babylon:setup against the existing pinned dependencies; capture the Deno version, command outcome and any resolver or network diagnostic. Do not change runtime code or bypass network restrictions.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9a1-db16-7c5c-98b2-8c4a47e6c01a",
+  "why": "Determine whether the Deno-only installation is reproducible before committing dependency lock metadata.",
+  "acceptance": [
+    {
+      "text": "Fresh checkout and exact Deno version recorded",
+      "met": false
+    },
+    {
+      "text": "Install succeeds or a reproducible blocker with specific diagnostic is recorded",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "games/babylon/deno.json",
+    "REQUIREMENTS.md"
+  ],
+  "createdAt": "2026-12-24T20:19:08.660Z",
+  "updatedAt": "2026-12-24T20:19:08.660Z"
+}
