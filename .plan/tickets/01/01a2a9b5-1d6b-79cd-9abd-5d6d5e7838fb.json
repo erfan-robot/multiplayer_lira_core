@@ -4,10 +4,12 @@
   "number": 13,
   "title": "Review and commit Babylon Deno lockfile",
   "kind": "task",
-  "description": "After a successful Deno install, review the generated lockfile for expected pinned Babylon, Havok and Vite resolution, portability and absence of private data. Commit only the required lock metadata.",
+  "description": "MIM-12 recorded direct Deno registry-resolution stall (60 s timeout; no lockfile) in the cloud. Remain in_planning until a successful Deno-only install in an available environment produces an actual reviewable lockfile. Do not promote or retry unchanged cloud failures. Then review expected pinned Babylon, Havok and Vite resolution, portability and absence of private data, and commit only required lock metadata.",
   "status": "in_planning",
   "priority": "high",
-  "labels": [],
+  "labels": [
+    "environment-blocked"
+  ],
   "properties": {},
   "parentId": "01a2a9a1-db16-7c5c-98b2-8c4a47e6c01a",
   "why": "A checked-in lockfile makes the transitive dependency graph repeatable.",
@@ -32,5 +34,5 @@
     "REQUIREMENTS.md"
   ],
   "createdAt": "2026-12-24T20:19:08.779Z",
-  "updatedAt": "2026-12-24T20:19:08.779Z"
+  "updatedAt": "2026-12-24T22:43:00.897Z"
 }

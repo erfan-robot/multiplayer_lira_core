@@ -5,7 +5,7 @@
   "title": "Probe a fresh Deno-only Babylon dependency install",
   "kind": "task",
   "description": "From a disposable checkout, run deno task babylon:setup against the existing pinned dependencies; capture the Deno version, command outcome and any resolver or network diagnostic. Do not change runtime code or bypass network restrictions.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,11 +14,11 @@
   "acceptance": [
     {
       "text": "Fresh checkout and exact Deno version recorded",
-      "met": false
+      "met": true
     },
     {
       "text": "Install succeeds or a reproducible blocker with specific diagnostic is recorded",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -28,10 +28,11 @@
     "REQUIREMENTS.md"
   ],
   "createdAt": "2026-12-24T20:19:08.660Z",
-  "updatedAt": "2026-12-24T22:41:23.851Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-24T22:41:23.813Z",
-    "expiresAt": "2026-12-24T23:41:23.813Z"
-  }
+  "updatedAt": "2026-12-24T22:43:00.680Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Investigation complete; Deno registry-resolution stall reproduced. Fresh dependency install NOT successful.",
+    "verifiedBy": "Disposable checkout at f5891d9, Deno 2.9.10, direct deno task babylon:setup timed out after 60s (124) fetching 3 registry metadata URLs; no lock or node_modules produced. docs/deno-install-probe.md"
+  },
+  "completedAt": "2026-12-24T22:43:00.680Z"
 }

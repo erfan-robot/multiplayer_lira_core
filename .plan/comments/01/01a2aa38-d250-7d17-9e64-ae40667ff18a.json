@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa38-d250-7d17-9e64-ae40667ff18a",
+  "ticketId": "01a2a9b5-1cf4-774d-9e98-80cd7207e6e2",
+  "body": "Fresh checkout f5891d9, Deno 2.9.10, empty cache and no Babylon node_modules. deno task babylon:setup stalled downloading npm metadata for @babylonjs/core, @babylonjs/havok and vite; 60 s cap exit 124; no lockfile or node_modules. No underlying package error observed. See docs/deno-install-probe.md.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:43:00.304Z"
+}
