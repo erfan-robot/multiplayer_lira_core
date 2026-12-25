@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aaa0-2735-774c-b76f-3abbd2f4dad4",
+  "ticketId": "01a2a9b5-1ef6-7dbc-a5ed-ab470bcd39be",
+  "body": "Draft-only cycle based on confirmed payload inventory; versioned bounded envelope, explicit byte examples and malformed cases, alternatives for owner review. No runtime codec, Lira behavior or generated changes.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T00:35:52.245Z"
+}
