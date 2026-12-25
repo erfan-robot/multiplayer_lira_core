@@ -5,7 +5,7 @@
   "title": "Specify binary input and snapshot packet schema",
   "kind": "task",
   "description": "Design sequence IDs, ticks, payload fields, version/epoch, numeric bounds, endianness and error handling. Include golden test packets for TypeScript and Godot; scope delta compression separately.",
-  "status": "todo",
+  "status": "in_planning",
   "priority": "high",
   "labels": [
     "design-only"
@@ -32,5 +32,5 @@
     "REQUIREMENTS.md"
   ],
   "createdAt": "2026-12-24T19:58:07.260Z",
-  "updatedAt": "2026-12-24T20:19:42.893Z"
+  "updatedAt": "2026-12-25T00:37:46.926Z"
 }

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aaa1-cb32-7fe9-b760-1160f3874f9d",
+  "ticketId": "01a2a9b5-1ef6-7dbc-a5ed-ab470bcd39be",
+  "body": "Documented review-only v1 wire envelope and candidate golden vectors; request owner review before codec implementation. No Lira or generated/runtime changes.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T00:37:39.762Z"
+}

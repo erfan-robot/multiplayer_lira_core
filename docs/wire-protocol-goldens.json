@@ -1,0 +1,311 @@
+{
+  "format": "mimico.wire-draft-golden/v1",
+  "status": "proposal-only",
+  "baseFixtures": {
+    "input": {
+      "hex": "4d494d4901000100130001002a0000000300000005000000ffffffffffffffff0207000000ff7f000001080000000000018000",
+      "packetBytes": 51,
+      "payloadBytes": 19,
+      "decoded": {
+        "kind": 1,
+        "schema": 1,
+        "entity": 42,
+        "epoch": 3,
+        "generation": 5,
+        "tick": null,
+        "ack": null,
+        "commands": [
+          {
+            "sequence": 7,
+            "x": 1,
+            "z": 0,
+            "sprint": true
+          },
+          {
+            "sequence": 8,
+            "x": 0,
+            "z": -1,
+            "sprint": false
+          }
+        ]
+      }
+    },
+    "snapshot": {
+      "hex": "4d494d4901000200180002002a000000030000000500000078000000080000000000803f000000c00000003f000000000000000000004040",
+      "packetBytes": 56,
+      "payloadBytes": 24,
+      "decoded": {
+        "kind": 2,
+        "schema": 2,
+        "entity": 42,
+        "epoch": 3,
+        "generation": 5,
+        "tick": 120,
+        "ack": 8,
+        "position": [
+          1,
+          -2,
+          0.5
+        ],
+        "velocity": [
+          0,
+          0,
+          3
+        ]
+      }
+    }
+  },
+  "malformed": [
+    {
+      "id": "bad-magic",
+      "base": "input",
+      "offset": 0,
+      "replace": "00",
+      "expect": "reject"
+    },
+    {
+      "id": "unknown-major",
+      "base": "input",
+      "offset": 4,
+      "replace": "02",
+      "expect": "reject"
+    },
+    {
+      "id": "unknown-minor",
+      "base": "input",
+      "offset": 5,
+      "replace": "01",
+      "expect": "reject"
+    },
+    {
+      "id": "unknown-kind",
+      "base": "input",
+      "offset": 6,
+      "replace": "03",
+      "expect": "reject"
+    },
+    {
+      "id": "reserved-header-flags",
+      "base": "input",
+      "offset": 7,
+      "replace": "01",
+      "expect": "reject"
+    },
+    {
+      "id": "length-mismatch",
+      "base": "input",
+      "offset": 8,
+      "replace": "1200",
+      "expect": "reject"
+    },
+    {
+      "id": "unknown-schema",
+      "base": "input",
+      "offset": 10,
+      "replace": "ff00",
+      "expect": "reject"
+    },
+    {
+      "id": "wrong-kind-schema",
+      "base": "input",
+      "offset": 10,
+      "replace": "0200",
+      "expect": "reject"
+    },
+    {
+      "id": "zero-entity",
+      "base": "input",
+      "offset": 12,
+      "replace": "00000000",
+      "expect": "reject"
+    },
+    {
+      "id": "zero-epoch",
+      "base": "input",
+      "offset": 16,
+      "replace": "00000000",
+      "expect": "reject"
+    },
+    {
+      "id": "generation-above-signed-domain",
+      "base": "input",
+      "offset": 20,
+      "replace": "00000080",
+      "expect": "reject"
+    },
+    {
+      "id": "input-tick-not-sentinel",
+      "base": "input",
+      "offset": 24,
+      "replace": "78000000",
+      "expect": "reject"
+    },
+    {
+      "id": "input-ack-not-sentinel",
+      "base": "input",
+      "offset": 28,
+      "replace": "08000000",
+      "expect": "reject"
+    },
+    {
+      "id": "zero-count",
+      "base": "input",
+      "offset": 32,
+      "replace": "00",
+      "expect": "reject"
+    },
+    {
+      "id": "count-above-ten",
+      "base": "input",
+      "offset": 32,
+      "replace": "0b",
+      "expect": "reject"
+    },
+    {
+      "id": "sequence-above-domain",
+      "base": "input",
+      "offset": 33,
+      "replace": "00000080",
+      "expect": "reject"
+    },
+    {
+      "id": "invalid-axis-min",
+      "base": "input",
+      "offset": 37,
+      "replace": "0080",
+      "expect": "reject"
+    },
+    {
+      "id": "invalid-axis-length",
+      "base": "input",
+      "offset": 39,
+      "replace": "ff7f",
+      "expect": "reject"
+    },
+    {
+      "id": "invalid-input-flags",
+      "base": "input",
+      "offset": 41,
+      "replace": "02",
+      "expect": "reject"
+    },
+    {
+      "id": "duplicate-sequence",
+      "base": "input",
+      "offset": 42,
+      "replace": "07000000",
+      "expect": "reject"
+    },
+    {
+      "id": "descending-sequence",
+      "base": "input",
+      "offset": 42,
+      "replace": "06000000",
+      "expect": "reject"
+    },
+    {
+      "id": "truncated-header",
+      "base": "input",
+      "truncateTo": 31,
+      "expect": "reject"
+    },
+    {
+      "id": "truncated-payload",
+      "base": "snapshot",
+      "truncateTo": 55,
+      "expect": "reject"
+    },
+    {
+      "id": "trailing-byte",
+      "base": "snapshot",
+      "append": "00",
+      "expect": "reject"
+    },
+    {
+      "id": "oversize",
+      "base": "input",
+      "append": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expect": "reject"
+    },
+    {
+      "id": "snapshot-tick-sentinel",
+      "base": "snapshot",
+      "offset": 24,
+      "replace": "ffffffff",
+      "expect": "reject"
+    },
+    {
+      "id": "snapshot-ack-sentinel",
+      "base": "snapshot",
+      "offset": 28,
+      "replace": "ffffffff",
+      "expect": "reject"
+    },
+    {
+      "id": "snapshot-nan",
+      "base": "snapshot",
+      "offset": 32,
+      "replace": "0000c07f",
+      "expect": "reject"
+    },
+    {
+      "id": "snapshot-infinity",
+      "base": "snapshot",
+      "offset": 44,
+      "replace": "0000807f",
+      "expect": "reject"
+    },
+    {
+      "id": "snapshot-position-bounds",
+      "base": "snapshot",
+      "offset": 32,
+      "replace": "00441c46",
+      "expect": "reject"
+    },
+    {
+      "id": "snapshot-velocity-bounds",
+      "base": "snapshot",
+      "offset": 44,
+      "replace": "00808043",
+      "expect": "reject"
+    }
+  ],
+  "contextualRejection": [
+    {
+      "id": "wrong-source",
+      "base": "snapshot",
+      "receiverContext": "sender not bound to authority",
+      "expect": "reject before mutation"
+    },
+    {
+      "id": "wrong-epoch",
+      "base": "snapshot",
+      "receiverContext": "current epoch 4",
+      "expect": "reject before mutation"
+    },
+    {
+      "id": "wrong-generation",
+      "base": "input",
+      "receiverContext": "current generation 6",
+      "expect": "reject before mutation"
+    },
+    {
+      "id": "stale-tick",
+      "base": "snapshot",
+      "receiverContext": "last accepted tick 120",
+      "expect": "reject before mutation"
+    },
+    {
+      "id": "ack-regression",
+      "base": "snapshot",
+      "receiverContext": "last accepted tick 119, last ack 9",
+      "expect": "reject before mutation"
+    },
+    {
+      "id": "duplicate-retransmission",
+      "base": "input",
+      "receiverContext": "server ack=7, pending=8",
+      "expect": "valid structure, Lira admits neither command"
+    }
+  ]
+}

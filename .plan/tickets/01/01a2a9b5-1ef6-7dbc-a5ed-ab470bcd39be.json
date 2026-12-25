@@ -5,7 +5,7 @@
   "title": "Draft a versioned cross-engine packet schema and golden cases",
   "kind": "task",
   "description": "Use the payload inventory to propose a small versioned wire contract including bounds, endianness and malformed packet cases. Compare alternatives and request design review before implementation.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,19 +14,19 @@
   "acceptance": [
     {
       "text": "Draft schema and rationale recorded",
-      "met": false
+      "met": true
     },
     {
       "text": "Golden examples and malformed cases specified",
-      "met": false
+      "met": true
     },
     {
       "text": "Open design decisions explicitly presented for review",
-      "met": false
+      "met": true
     },
     {
       "text": "Draft is grounded in docs/payload-inventory.md and clearly separates engine-specific data",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -35,10 +35,11 @@
     "REQUIREMENTS.md"
   ],
   "createdAt": "2026-12-24T20:19:09.174Z",
-  "updatedAt": "2026-12-25T00:35:52.110Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T00:35:52.067Z",
-    "expiresAt": "2026-12-25T02:35:52.067Z"
-  }
+  "updatedAt": "2026-12-25T00:37:39.734Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Documented review-only v1 wire envelope and candidate golden vectors; request owner review before codec implementation. No Lira or generated/runtime changes.",
+    "verifiedBy": "Deno independent DataView fixture check: 2 valid examples, 31 structural mutation definitions and 6 contextual rejection cases; no codec/runtime/device tests claimed."
+  },
+  "completedAt": "2026-12-25T00:37:39.734Z"
 }

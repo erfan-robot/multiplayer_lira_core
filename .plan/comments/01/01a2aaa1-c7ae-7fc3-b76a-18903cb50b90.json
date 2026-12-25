@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aaa1-c7ae-7fc3-b76a-18903cb50b90",
+  "ticketId": "01a2a9b5-1ef6-7dbc-a5ed-ab470bcd39be",
+  "body": "Draft at docs/wire-protocol-draft.md and docs/wire-protocol-goldens.json: fixed 32-byte LE envelope, bounded reference input/checkpoint schema, explicit engine-specific separation, 2 complete golden byte vectors, 31 structural mutation definitions and 6 contextual cases; Deno DataView verified reference bytes and mutation metadata, no codec implemented/tested. Owner review of schema choices required before implementation.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T00:37:38.863Z"
+}

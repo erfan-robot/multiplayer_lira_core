@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aaa1-e6a6-7efe-949b-a7350e69914c",
+  "ticketId": "01a2a9a1-dd9c-711b-8473-512f401f796f",
+  "body": "MIM-16 delivered a draft only and byte fixtures. Await owner review of reference payload scope, numeric bounds, version/session reset and transport/recovery design in docs/wire-protocol-draft.md. Keep implementation and parent acceptance open until explicit design review; no native codec tests yet.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T00:37:46.791Z"
+}
